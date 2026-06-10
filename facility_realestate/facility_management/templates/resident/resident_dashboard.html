@@ -1,0 +1,291 @@
+{% extends "resident/resident_base.html" %}
+{% load static %}
+
+{% block content %}    
+    <!-- Main Layout Container -->
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>LOGO</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile">
+                    <div class="user-info">
+                        <span class="user-name">Rajesh Kumar</span>
+                        <span class="user-role">Resident</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Content -->
+            <div class="dashboard-container">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-card">
+                        <div class="welcome-content">
+                            <div class="user-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Rajesh Kumar">
+                                <div class="status-indicator"></div>
+                            </div>
+                            <div class="user-details">
+                                <h2>Welcome back, Rajesh Kumar!</h2>
+                                <div class="flat-info">
+                                    <i class="fas fa-building"></i>
+                                    <span>Flat A-304, Tower B</span>
+                                </div>
+                                <div class="resident-status">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>Active resident since Jan 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="welcome-actions">
+                            <button class="primary-btn">
+                                <i class="fas fa-plus"></i>
+                                Create New Request
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Service Requests Overview -->
+                <section class="requests-overview">
+                    <h3>Service Requests</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card pending">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h4>5</h4>
+                                <p>Open Requests</p>
+                            </div>
+                        </div>
+                        <div class="stat-card in-progress">
+                            <div class="stat-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h4>2</h4>
+                                <p>In Progress</p>
+                            </div>
+                        </div>
+                        <div class="stat-card completed">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h4>12</h4>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card approval">
+                            <div class="stat-icon">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h4>1</h4>
+                                <p>Pending Approval</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Content Grid -->
+                <div class="content-grid">
+                    <!-- Maintenance & Payments -->
+                    <section class="maintenance-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-credit-card"></i> Maintenance & Payments</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        
+                        <!-- Pending Rent -->
+                        <div class="payment-card rent-pending">
+                            <div class="payment-info">
+                                <h4>Pending Rent</h4>
+                                <p class="amount">₹15,000</p>
+                                <p class="due-date">Due: 5th Nov 2024</p>
+                            </div>
+                            <button class="pay-now-btn">
+                                <i class="fas fa-credit-card"></i>
+                                Pay Now
+                            </button>
+                        </div>
+
+                        <!-- Maintenance Bill -->
+                        <div class="payment-card maintenance-bill">
+                            <div class="payment-info">
+                                <h4>Maintenance Bill</h4>
+                                <p class="amount">₹3,500</p>
+                                <p class="due-date">Due: 15th Nov 2024</p>
+                            </div>
+                            <button class="pay-now-btn">
+                                <i class="fas fa-credit-card"></i>
+                                Pay Now
+                            </button>
+                        </div>
+
+                        <!-- Payment History -->
+                        <div class="payment-history">
+                            <h4>Recent Payments</h4>
+                            <div class="payment-item">
+                                <div class="payment-details">
+                                    <span class="payment-type">Maintenance</span>
+                                    <span class="payment-date">Oct 15, 2024</span>
+                                </div>
+                                <span class="payment-amount">₹3,500</span>
+                            </div>
+                            <div class="payment-item">
+                                <div class="payment-details">
+                                    <span class="payment-type">Rent</span>
+                                    <span class="payment-date">Oct 1, 2024</span>
+                                </div>
+                                <span class="payment-amount">₹15,000</span>
+                            </div>
+                            <div class="payment-item">
+                                <div class="payment-details">
+                                    <span class="payment-type">Security Deposit</span>
+                                    <span class="payment-date">Sep 25, 2024</span>
+                                </div>
+                                <span class="payment-amount">₹5,000</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Notices & Announcements -->
+                    <section class="notices-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-bullhorn"></i> Notices & Announcements</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        
+                        <div class="notices-list">
+                            <div class="notice-item urgent">
+                                <div class="notice-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="notice-content">
+                                    <h4>Water Supply Shutdown</h4>
+                                    <p>Water supply will be interrupted on Nov 3rd from 10 AM to 4 PM for maintenance work.</p>
+                                    <span class="notice-date">Nov 1, 2024</span>
+                                </div>
+                            </div>
+                            
+                            <div class="notice-item info">
+                                <div class="notice-icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="notice-content">
+                                    <h4>Monthly Society Meeting</h4>
+                                    <p>Monthly society meeting scheduled for Nov 10th at 7 PM in the community hall.</p>
+                                    <span class="notice-date">Oct 30, 2024</span>
+                                </div>
+                            </div>
+                            
+                            <div class="notice-item success">
+                                <div class="notice-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="notice-content">
+                                    <h4>Diwali Celebration</h4>
+                                    <p>Society Diwali celebration on Nov 12th. Join us for an evening of fun and festivities!</p>
+                                    <span class="notice-date">Oct 28, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Community Engagement -->
+                    <section class="community-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-users"></i> Community Engagement</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        
+                        <div class="events-list">
+                            <div class="event-card">
+                                <div class="event-date">
+                                    <span class="month">Nov</span>
+                                    <span class="day">12</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Diwali Celebration</h4>
+                                    <p><i class="fas fa-clock"></i> 6:00 PM - 10:00 PM</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Community Hall</p>
+                                </div>
+                                <button class="rsvp-btn">RSVP</button>
+                            </div>
+                            
+                            <div class="event-card">
+                                <div class="event-date">
+                                    <span class="month">Nov</span>
+                                    <span class="day">20</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Health & Wellness Workshop</h4>
+                                    <p><i class="fas fa-clock"></i> 10:00 AM - 12:00 PM</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Clubhouse</p>
+                                </div>
+                                <button class="rsvp-btn">Join</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn">
+                            <i class="fas fa-tools"></i>
+                            <span>Report Issue</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-car"></i>
+                            <span>Book Parking</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-calendar"></i>
+                            <span>Book Amenity</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-receipt"></i>
+                            <span>View Bills</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-phone"></i>
+                            <span>Emergency Contact</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Documents</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Panel -->
+     
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/sidebar_resident.js' %}"></script>
+    <script src="{% static 'js/resident_dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,325 @@
+/* Admin Sidebar Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, white 0%, #eaebec 100%);
+    transform: translateX(0);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1001;
+    overflow: hidden;
+    border-radius: 0 24px 24px 0;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    width: 90px;
+}
+
+.admin-sidebar.admin-sidebar-show {
+    transform: translateX(0);
+}
+
+/* Logo Section at Top */
+.admin-sidebar-header {
+    padding: 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg,
+        #2c2c2e 0%,
+        #3d3d40 50%,
+        #4a4a4d 100%
+    );
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+}
+
+.admin-logo-icon:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 12px 24px rgba(102, 126, 234, 0.5);
+}
+
+.admin-sidebar-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: none;
+    position: absolute;
+    top: 20px;
+    right: 16px;
+}
+
+.admin-sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Sidebar Content */
+.admin-sidebar-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+/* Navigation */
+.admin-sidebar-nav {
+    padding: 0 12px;
+}
+
+.admin-nav-section {
+    margin-bottom: 0;
+}
+
+.admin-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.admin-nav-item {
+    margin-bottom: 0;
+}
+
+.admin-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+    color: rgba(58, 55, 55, 0.6);
+    text-decoration: none;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 500;
+    font-size: 0.7rem;
+    text-align: center;
+    background: transparent;
+    min-height: 72px;
+}
+
+.admin-nav-link:hover {
+    background: linear-gradient(135deg,
+        #1f1f21 0%,
+        #2c2c2e 50%,
+        #3d3d40 100%
+    );
+    color: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.admin-nav-item.admin-nav-active .admin-nav-link {
+    background: linear-gradient(135deg,
+        #2c2c2e 0%,
+        #3d3d40 50%,
+        #4a4a4d 100%
+    );
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.admin-nav-link i {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.admin-nav-link span {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.admin-nav-expand {
+    display: none;
+}
+
+/* Settings at Bottom */
+.admin-sidebar-footer {
+    padding: 20px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-logout-btn {
+    width: 100%;
+    padding: 16px 8px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-height: 72px;
+}
+
+.admin-logout-btn:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+.admin-logout-btn i {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.admin-footer-link {
+    display: none;
+}
+
+/* Sidebar Overlay */
+.admin-sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.admin-sidebar-overlay.admin-overlay-show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Desktop Styles */
+@media (min-width: 1025px) {
+    .admin-sidebar {
+        transform: translateX(0);
+        position: fixed;
+        height: 100vh;
+        border-radius: 0 24px 24px 0;
+        width: 90px;
+    }
+    
+    .admin-sidebar-overlay {
+        display: none;
+    }
+}
+
+/* Tablet and Mobile Styles */
+@media (max-width: 1024px) {
+    .admin-sidebar {
+        width: 90px;
+        position: fixed;
+        z-index: 1001;
+        border-radius: 0 24px 24px 0;
+    }
+    
+    .admin-sidebar-close {
+        display: block;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-sidebar {
+        width: 90px;
+    }
+}
+
+/* Animation for nav items */
+.admin-nav-item {
+    animation: adminFadeIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+.admin-nav-item:nth-child(1) { animation-delay: 0.1s; }
+.admin-nav-item:nth-child(2) { animation-delay: 0.2s; }
+.admin-nav-item:nth-child(3) { animation-delay: 0.3s; }
+.admin-nav-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes adminFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Focus states for accessibility */
+.admin-nav-link:focus,
+.admin-logout-btn:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Mobile body scroll lock */
+body.admin-sidebar-open {
+    overflow: hidden;
+}
+
+/* Decorative elements */
+.admin-sidebar::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.admin-sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(118, 75, 162, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}

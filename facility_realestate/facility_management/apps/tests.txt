@@ -1,0 +1,34 @@
+# API ENDPOINTS SUMMARY:
+# ======================
+
+# SOCIETY ADMIN ENDPOINTS:
+------------------------
+1. POST   /api/admin/documents/                    - Create document template
+2. GET    /api/admin/documents/                    - List all templates
+3. GET    /api/admin/documents/{id}/               - Get template details
+4. PUT    /api/admin/documents/{id}/               - Update template
+5. DELETE /api/admin/documents/{id}/               - Delete template
+6. POST   /api/admin/documents/{id}/assign/        - Assign/unassign to residents
+7. GET    /api/admin/documents/statistics/         - Get template statistics
+8. GET    /api/resident/documents/                 - List all resident documents (with filters)
+9. GET    /api/resident/documents/{id}/            - Get document details
+upload ...
+10. POST  /api/resident/documents/{id}/review/     - Approve/reject document
+11. GET   /api/resident/documents/pending-review/  - List pending review docs
+12. PATCH /api/resident/documents/{id}/mark-expired/ - Mark as expired
+13. GET   /api/resident/documents/statistics/      - Get documents statistics
+
+RESIDENT ENDPOINTS:
+-------------------
+14. GET   /api/resident/documents/                 - List my documents
+15. GET   /api/resident/documents/{id}/            - Get my document details
+16. POST  /api/resident/documents/{id}/upload/     - Upload document file
+17. DELETE /api/resident/documents/{id}/           - Delete document (if allowed)
+18. GET   /api/resident/documents/statistics/      - Get my documents statistics
+
+NOTIFICATION ENDPOINTS (Both):
+------------------------------
+19. GET   /api/document-notifications/             - List notifications
+20. POST  /api/document-notifications/{id}/mark-read/ - Mark as read
+21. POST  /api/document-notifications/mark-all-read/ - Mark all as read
+"""

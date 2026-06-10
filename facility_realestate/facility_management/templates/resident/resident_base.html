@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Facility Management{% endblock %}</title>
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{% static 'css/resident_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/resident_sidebar.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Extra CSS per page -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Main Layout Container -->
+    <div class="layout-container">
+        <!-- Sidebar -->
+        {% include 'resident/components/resident_sidebar.html' %}
+        
+        <!-- Content Area -->
+        <div class="content-wrapper">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Core JS -->
+    <script src="{% static 'js/sidebar_resident.js' %}"></script>
+    <script src="{% static 'js/resident_dashboard.js' %}"></script>
+    
+    <!-- Extra JS per page -->
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Page-specific inline script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% block page_script %}{% endblock %}
+        });
+    </script>
+</body>
+</html>

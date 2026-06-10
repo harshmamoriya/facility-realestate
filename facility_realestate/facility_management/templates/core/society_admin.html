@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Admin Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .card-hover:hover { transform: translateY(-2px); transition: transform 0.2s; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-building text-3xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-2xl font-bold text-gray-900" id="societyName">Green Valley Society</h1>
+                        <p class="text-sm text-gray-500">Society Admin Dashboard</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500">
+                            <i class="fas fa-bell text-xl"></i>
+                        </button>
+                        <span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-400"></span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <img class="h-8 w-8 rounded-full" src="https://via.placeholder.com/32" alt="Profile">
+                        <span class="text-sm font-medium text-gray-700" id="adminName">Admin Name</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-users text-2xl text-blue-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Total Residents</dt>
+                                <dd class="text-2xl font-bold text-gray-900" id="totalResidents">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-home text-2xl text-green-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Occupied Flats</dt>
+                                <dd class="text-2xl font-bold text-gray-900" id="occupiedFlats">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-concierge-bell text-2xl text-purple-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Active Services</dt>
+                                <dd class="text-2xl font-bold text-gray-900" id="activeServices">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-chart-line text-2xl text-red-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Monthly Bookings</dt>
+                                <dd class="text-2xl font-bold text-gray-900" id="monthlyBookings">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white shadow-sm rounded-lg mb-6">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8 px-6">
+                    <button class="tab-btn py-4 px-1 border-b-2 font-medium text-sm border-blue-500 text-blue-600" onclick="showTab('flats')">
+                        <i class="fas fa-building mr-2"></i>Flats & Residents
+                    </button>
+                    <button class="tab-btn py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700" onclick="showTab('services')">
+                        <i class="fas fa-concierge-bell mr-2"></i>Services
+                    </button>
+                    <button class="tab-btn py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700" onclick="showTab('bookings')">
+                        <i class="fas fa-calendar-alt mr-2"></i>Service Usage
+                    </button>
+                    <button class="tab-btn py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700" onclick="showTab('reports')">
+                        <i class="fas fa-chart-bar mr-2"></i>Reports
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Flats & Residents Tab -->
+        <div id="flats" class="tab-content active">
+            <div class="bg-white shadow-lg rounded-lg">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-medium text-gray-900">Flats & Residents Management</h3>
+                    <button onclick="openModal('addResidentModal')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-plus mr-2"></i>Add Resident
+                    </button>
+                </div>
+                
+                <!-- Search and Filter -->
+                <div class="px-6 py-4 bg-gray-50 border-b">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" id="residentSearch" placeholder="Search by name, flat number..." 
+                                   class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <select id="towerFilter" class="border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">All Towers</option>
+                            <option value="A">Tower A</option>
+                            <option value="B">Tower B</option>
+                            <option value="C">Tower C</option>
+                        </select>
+                        <select id="statusFilter" class="border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">All Status</option>
+                            <option value="owner">Owner</option>
+                            <option value="tenant">Tenant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Residents Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Resident</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Flat Details</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Move-in Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="residentsTable" class="bg-white divide-y divide-gray-200">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div id="services" class="tab-content">
+            <div class="bg-white shadow-lg rounded-lg">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-medium text-gray-900">Society Services</h3>
+                    <button onclick="openModal('addServiceModal')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-plus mr-2"></i>Add Service
+                    </button>
+                </div>
+                
+                <!-- Service Categories -->
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Usage Tab -->
+        <div id="bookings" class="tab-content">
+            <div class="bg-white shadow-lg rounded-lg">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-medium text-gray-900">Service Usage & History</h3>
+                </div>
+                
+                <!-- Usage Stats -->
+                <div class="p-6 border-b">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-blue-900 mb-2">Today's Bookings</h4>
+                            <p class="text-2xl font-bold text-blue-600" id="todayBookings">0</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-green-900 mb-2">This Week</h4>
+                            <p class="text-2xl font-bold text-green-600" id="weekBookings">0</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-purple-900 mb-2">This Month</h4>
+                            <p class="text-2xl font-bold text-purple-600" id="monthBookings">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Service Usage -->
+                <div class="p-6">
+                    <h4 class="text-lg font-medium text-gray-900 mb-4">Recent Service Usage</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Resident</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Service</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usageTable" class="bg-white divide-y divide-gray-200">
+                                <!-- Dynamic content will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Service Usage Chart -->
+                <div class="bg-white shadow-lg rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Service Usage Trends</h3>
+                    <div class="h-64 flex items-center justify-center bg-gray-50 rounded">
+                        <p class="text-gray-500">Chart will be displayed here</p>
+                    </div>
+                </div>
+                
+                <!-- Popular Services -->
+                <div class="bg-white shadow-lg rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Most Popular Services</h3>
+                    <div id="popularServices" class="space-y-4">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Resident Modal -->
+    <div id="addResidentModal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full items-center justify-center">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-gray-900">Add New Resident</h3>
+                    <button onclick="closeModal('addResidentModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="addResidentForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                            <input type="text" name="first_name" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                            <input type="text" name="last_name" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" name="email" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" name="phone_number" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Flat Number</label>
+                            <input type="text" name="flat_number" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tower</label>
+                            <select name="tower" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">Select Tower</option>
+                                <option value="A">Tower A</option>
+                                <option value="B">Tower B</option>
+                                <option value="C">Tower C</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Floor</label>
+                            <input type="text" name="floor" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Resident Type</label>
+                            <select name="is_owner" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                <option value="true">Owner</option>
+                                <option value="false">Tenant</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Move-in Date</label>
+                            <input type="date" name="move_in_date" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact Name</label>
+                            <input type="text" name="emergency_contact_name" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact Phone</label>
+                            <input type="tel" name="emergency_contact_phone" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" onclick="closeModal('addResidentModal')" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-medium">
+                            Add Resident
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div id="addServiceModal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full items-center justify-center">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-gray-900">Add Service to Society</h3>
+                    <button onclick="closeModal('addServiceModal')" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="addServiceForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Service Category</label>
+                        <select name="category" id="serviceCategory" onchange="loadServices()" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                            <option value="">Select Category</option>
+                            <option value="1">Maintenance</option>
+                            <option value="2">Cleaning</option>
+                            <option value="3">Security</option>
+                            <option value="4">Delivery</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Service</label>
+                        <select name="service_id" id="serviceSelect" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+                            <option value="">Select Service</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Society Custom Price (Optional)</label>
+                        <input type="number" name="society_price" step="0.01" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <p class="text-sm text-gray-500 mt-1">Leave empty to use base price</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Special Instructions</label>
+                        <textarea name="special_instructions" rows="3" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3 pt-4">
+                        <button type="button" onclick="closeModal('addServiceModal')" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md text-sm font-medium">
+                            Add Service
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSociety = null;
+        let residents = [];
+        let services = [];
+        let serviceUsage = [];
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+            loadResidents();
+            loadServices();
+            loadServiceUsage();
+        });
+        
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Update active tab button
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-blue-500', 'text-blue-600');
+        }
+        
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Load dashboard data
+        function loadDashboardData() {
+            // Mock data - replace with actual API calls
+            const stats = {
+                totalResidents: 156,
+                occupiedFlats: 142,
+                activeServices: 12,
+                monthlyBookings: 89
+            };
+            
+            document.getElementById('totalResidents').textContent = stats.totalResidents;
+            document.getElementById('occupiedFlats').textContent = stats.occupiedFlats;
+            document.getElementById('activeServices').textContent = stats.activeServices;
+            document.getElementById('monthlyBookings').textContent = stats.monthlyBookings;
+        }
+        
+        // Load residents data
+        function loadResidents() {
+            // Mock data - replace with actual API calls
+            residents = [
+                {
+                    id: 1,
+                    name: 'John Doe',
+                    email: 'john@example.com',
+                    phone: '+91-9876543210',
+                    flat_number: 'A-101',
+                    tower: 'A',
+                    floor: '1',
+                    is_owner: true,
+                    move_in_date: '2023-01-15',
+                    emergency_contact: 'Jane Doe - +91-9876543211'
+                },
+                {
+                    id: 2,
+                    name: 'Alice Smith',
+                    email: 'alice@example.com',
+                    phone: '+91-9876543212',
+                    flat_number: 'B-205',
+                    tower: 'B',
+                    floor: '2',
+                    is_owner: false,
+                    move_in_date: '2023-03-20',
+                    emergency_contact: 'Bob Smith - +91-9876543213'
+                }
+            ];
+            
+            renderResidentsTable();
+        }
+        
+        // Render residents table
+        function renderResidentsTable() {
+            const tbody = document.getElementById('residentsTable');
+            tbody.innerHTML = '';
+            
+            residents.forEach(resident => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="h-10 w-10 flex-shrink-0">
+                                <div class="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-medium">
+                                    ${resident.name.split(' ').map(n => n[0]).join('')}
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">${resident.name}</div>
+                                <div class="text-sm text-gray-500">${resident.email}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">Flat ${resident.flat_number}</div>
+                        <div class="text-sm text-gray-500">Tower ${resident.tower}, Floor ${resident.floor}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${resident.phone}</div>
+                        <div class="text-sm text-gray-500">${resident.emergency_contact}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${resident.is_owner ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}">
+                            ${resident.is_owner ? 'Owner' : 'Tenant'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${new Date(resident.move_in_date).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button onclick="editResident(${resident.id})" class="text-indigo-600 hover:text-indigo-900 mr-3">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="viewResident(${resident.id})" class="text-green-600 hover:text-green-900 mr-3">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button onclick="deleteResident(${resident.id})" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Load services data
+        function loadServices() {
+            // Mock data - replace with actual API calls
+            services = [
+                {
+                    id: 1,
+                    name: 'Plumbing Services',
+                    category: 'Maintenance',
+                    base_price: 500.00,
+                    society_price: 450.00,
+                    pricing_type: 'fixed',
+                    is_active: true,
+                    vendors_count: 3
+                },
+                {
+                    id: 2,
+                    name: 'House Cleaning',
+                    category: 'Cleaning',
+                    base_price: 300.00,
+                    society_price: null,
+                    pricing_type: 'fixed',
+                    is_active: true,
+                    vendors_count: 5
+                },
+                {
+                    id: 3,
+                    name: 'Electrical Repair',
+                    category: 'Maintenance',
+                    base_price: 400.00,
+                    society_price: 350.00,
+                    pricing_type: 'hourly',
+                    is_active: true,
+                    vendors_count: 2
+                }
+            ];
+            
+            renderServicesGrid();
+        }
+        
+        // Render services grid
+        function renderServicesGrid() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+            
+            // Group services by category
+            const servicesByCategory = {};
+            services.forEach(service => {
+                if (!servicesByCategory[service.category]) {
+                    servicesByCategory[service.category] = [];
+                }
+                servicesByCategory[service.category].push(service);
+            });
+            
+            // Render each category
+            Object.keys(servicesByCategory).forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'bg-gray-50 rounded-lg p-4';
+                
+                categoryDiv.innerHTML = `
+                    <h4 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-tools mr-2 text-blue-600"></i>
+                        ${category}
+                    </h4>
+                    <div class="space-y-3">
+                        ${servicesByCategory[category].map(service => `
+                            <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h5 class="font-medium text-gray-900">${service.name}</h5>
+                                    <span class="px-2 py-1 text-xs rounded-full ${service.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                        ${service.is_active ? 'Active' : 'Inactive'}
+                                    </span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-2">
+                                    <div class="flex justify-between">
+                                        <span>Base Price:</span>
+                                        <span class="font-medium">₹${service.base_price}</span>
+                                    </div>
+                                    ${service.society_price ? `
+                                    <div class="flex justify-between text-green-600">
+                                        <span>Society Price:</span>
+                                        <span class="font-medium">₹${service.society_price}</span>
+                                    </div>
+                                    ` : ''}
+                                    <div class="flex justify-between">
+                                        <span>Available Vendors:</span>
+                                        <span class="font-medium">${service.vendors_count}</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs px-2 py-1 bg-gray-100 rounded">${service.pricing_type}</span>
+                                    <div class="space-x-2">
+                                        <button onclick="manageServiceVendors(${service.id})" class="text-blue-600 hover:text-blue-800 text-sm">
+                                            Manage Vendors
+                                        </button>
+                                        <button onclick="toggleService(${service.id})" class="text-gray-600 hover:text-gray-800 text-sm">
+                                            ${service.is_active ? 'Deactivate' : 'Activate'}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                grid.appendChild(categoryDiv);
+            });
+        }
+        
+        // Load service usage data
+        function loadServiceUsage() {
+            // Mock data - replace with actual API calls
+            serviceUsage = [
+                {
+                    id: 1,
+                    resident_name: 'John Doe',
+                    flat_number: 'A-101',
+                    service_name: 'Plumbing Services',
+                    date: '2024-01-15',
+                    time: '10:30 AM',
+                    status: 'Completed',
+                    amount: 450.00
+                },
+                {
+                    id: 2,
+                    resident_name: 'Alice Smith',
+                    flat_number: 'B-205',
+                    service_name: 'House Cleaning',
+                    date: '2024-01-14',
+                    time: '2:00 PM',
+                    status: 'In Progress',
+                    amount: 300.00
+                },
+                {
+                    id: 3,
+                    resident_name: 'Bob Johnson',
+                    flat_number: 'C-301',
+                    service_name: 'Electrical Repair',
+                    date: '2024-01-13',
+                    time: '4:15 PM',
+                    status: 'Scheduled',
+                    amount: 350.00
+                }
+            ];
+            
+            renderServiceUsageTable();
+            updateUsageStats();
+        }
+        
+        // Render service usage table
+        function renderServiceUsageTable() {
+            const tbody = document.getElementById('usageTable');
+            tbody.innerHTML = '';
+            
+            serviceUsage.forEach(usage => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${usage.resident_name}</div>
+                        <div class="text-sm text-gray-500">Flat ${usage.flat_number}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${usage.service_name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${new Date(usage.date).toLocaleDateString()}</div>
+                        <div class="text-sm text-gray-500">${usage.time}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(usage.status)}">
+                            ${usage.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        ₹${usage.amount.toFixed(2)}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Get status color classes
+        function getStatusColor(status) {
+            switch(status) {
+                case 'Completed':
+                    return 'bg-green-100 text-green-800';
+                case 'In Progress':
+                    return 'bg-blue-100 text-blue-800';
+                case 'Scheduled':
+                    return 'bg-yellow-100 text-yellow-800';
+                default:
+                    return 'bg-gray-100 text-gray-800';
+            }
+        }
+        
+        // Update usage statistics
+        function updateUsageStats() {
+            // Mock calculations - replace with actual data
+            document.getElementById('todayBookings').textContent = '5';
+            document.getElementById('weekBookings').textContent = '23';
+            document.getElementById('monthBookings').textContent = '89';
+        }
+        
+        // Form submissions
+        document.getElementById('addResidentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            // Mock API call - replace with actual implementation
+            const newResident = {
+                id: residents.length + 1,
+                name: `${formData.get('first_name')} ${formData.get('last_name')}`,
+                email: formData.get('email'),
+                phone: formData.get('phone_number'),
+                flat_number: formData.get('flat_number'),
+                tower: formData.get('tower'),
+                floor: formData.get('floor'),
+                is_owner: formData.get('is_owner') === 'true',
+                move_in_date: formData.get('move_in_date'),
+                emergency_contact: `${formData.get('emergency_contact_name')} - ${formData.get('emergency_contact_phone')}`
+            };
+            
+            residents.push(newResident);
+            renderResidentsTable();
+            closeModal('addResidentModal');
+            e.target.reset();
+            
+            // Show success message
+            showNotification('Resident added successfully!', 'success');
+        });
+        
+        document.getElementById('addServiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            // Mock API call - replace with actual implementation
+            console.log('Adding service to society:', Object.fromEntries(formData));
+            
+            closeModal('addServiceModal');
+            e.target.reset();
+            
+            // Reload services
+            loadServices();
+            
+            // Show success message
+            showNotification('Service added to society successfully!', 'success');
+        });
+        
+        // Utility functions
+        function editResident(id) {
+            console.log('Edit resident:', id);
+            // Implement edit functionality
+        }
+        
+        function viewResident(id) {
+            console.log('View resident:', id);
+            // Implement view functionality
+        }
+        
+        function deleteResident(id) {
+            if (confirm('Are you sure you want to remove this resident?')) {
+                residents = residents.filter(r => r.id !== id);
+                renderResidentsTable();
+                showNotification('Resident removed successfully!', 'success');
+            }
+        }
+        
+        function manageServiceVendors(serviceId) {
+            console.log('Manage vendors for service:', serviceId);
+            // Implement vendor management modal
+        }
+        
+        function toggleService(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            if (service) {
+                service.is_active = !service.is_active;
+                renderServicesGrid();
+                showNotification(`Service ${service.is_active ? 'activated' : 'deactivated'} successfully!`, 'success');
+            }
+        }
+        
+        function loadServices() {
+            // This function would load available services based on category
+            const categoryId = document.getElementById('serviceCategory').value;
+            const serviceSelect = document.getElementById('serviceSelect');
+            
+            // Mock data - replace with actual API call
+            const availableServices = [
+                { id: 1, name: 'Plumbing Repair', category_id: '1' },
+                { id: 2, name: 'Electrical Work', category_id: '1' },
+                { id: 3, name: 'Deep Cleaning', category_id: '2' },
+                { id: 4, name: 'Carpet Cleaning', category_id: '2' }
+            ];
+            
+            serviceSelect.innerHTML = '<option value="">Select Service</option>';
+            
+            if (categoryId) {
+                const filteredServices = availableServices.filter(s => s.category_id === categoryId);
+                filteredServices.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.id;
+                    option.textContent = service.name;
+                    serviceSelect.appendChild(option);
+                });
+            }
+        }
+        
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-md shadow-lg ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Search and filter functionality
+        document.getElementById('residentSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filterResidents();
+        });
+        
+        document.getElementById('towerFilter').addEventListener('change', filterResidents);
+        document.getElementById('statusFilter').addEventListener('change', filterResidents);
+        
+        function filterResidents() {
+            const searchTerm = document.getElementById('residentSearch').value.toLowerCase();
+            const towerFilter = document.getElementById('towerFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            let filteredResidents = residents.filter(resident => {
+                const matchesSearch = resident.name.toLowerCase().includes(searchTerm) ||
+                                    resident.flat_number.toLowerCase().includes(searchTerm) ||
+                                    resident.email.toLowerCase().includes(searchTerm);
+                
+                const matchesTower = !towerFilter || resident.tower === towerFilter;
+                
+                const matchesStatus = !statusFilter || 
+                                    (statusFilter === 'owner' && resident.is_owner) ||
+                                    (statusFilter === 'tenant' && !resident.is_owner);
+                
+                return matchesSearch && matchesTower && matchesStatus;
+            });
+            
+            renderFilteredResidents(filteredResidents);
+        }
+        
+        function renderFilteredResidents(filteredResidents) {
+            const tbody = document.getElementById('residentsTable');
+            tbody.innerHTML = '';
+            
+            filteredResidents.forEach(resident => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="h-10 w-10 flex-shrink-0">
+                                <div class="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-medium">
+                                    ${resident.name.split(' ').map(n => n[0]).join('')}
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">${resident.name}</div>
+                                <div class="text-sm text-gray-500">${resident.email}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">Flat ${resident.flat_number}</div>
+                        <div class="text-sm text-gray-500">Tower ${resident.tower}, Floor ${resident.floor}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${resident.phone}</div>
+                        <div class="text-sm text-gray-500">${resident.emergency_contact}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${resident.is_owner ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}">
+                            ${resident.is_owner ? 'Owner' : 'Tenant'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${new Date(resident.move_in_date).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button onclick="editResident(${resident.id})" class="text-indigo-600 hover:text-indigo-900 mr-3">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="viewResident(${resident.id})" class="text-green-600 hover:text-green-900 mr-3">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button onclick="deleteResident(${resident.id})" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

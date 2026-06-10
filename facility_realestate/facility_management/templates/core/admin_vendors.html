@@ -1,0 +1,575 @@
+{% extends "core/base_admin.html" %}
+{% load static %}
+{% block title %}Vendor Management - Admin Panel{% endblock %}
+{% block admin_content %}
+<header class="ASer-header">
+    <div class="ASer-header-content">
+        <div class="ASer-header-left">
+            <h1 class="ASer-page-title">
+                <i class="fas fa-user-tie"></i>
+                Vendor Management
+            </h1>
+        </div>
+        <div class="ASer-header-right">
+            <button class="ASer-create-btn" id="VEN-createVendorBtn">
+                <i class="fas fa-plus"></i>
+                Create Vendor
+            </button>
+        </div>
+    </div>
+
+    <div class="ASer-header-content">
+        <div class="ASer-stat-card">
+            <div class="ASer-stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="ASer-stat-content">
+                <h3 class="ASer-stat-number" id="VEN-totalVendors">0</h3>
+                <p class="ASer-stat-label">Total Vendors</p>
+            </div>
+        </div>
+
+        <div class="ASer-stat-card">
+            <div class="ASer-stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="ASer-stat-content">
+                <h3 class="ASer-stat-number" id="VEN-approvedVendors">0</h3>
+                <p class="ASer-stat-label">Approved</p>
+            </div>
+        </div>
+
+        <div class="ASer-stat-card">
+            <div class="ASer-stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="ASer-stat-content">
+                <h3 class="ASer-stat-number" id="VEN-pendingVendors">0</h3>
+                <p class="ASer-stat-label">Pending</p>
+            </div>
+        </div>
+
+        <div class="ASer-stat-card">
+            <div class="ASer-stat-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="ASer-stat-content">
+                <h3 class="ASer-stat-number" id="VEN-avgRating">0.0</h3>
+                <p class="ASer-stat-label">Avg Rating</p>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="ASer-services-section">
+    <div class="ASer-services-container" id="ASer-servicesContainer">
+        <!-- Service cards will be dynamically generated -->
+    </div>
+</section>
+
+<!-- Filters and Search Section -->
+<section class="ASer-filters-section">
+    <div class="ASer-filters-container">
+        <div class="ASer-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="VEN-searchInput" placeholder="Search vendors by name, email, city...">
+        </div>
+
+        <div class="ASer-filter-group">
+            <select id="VEN-statusFilter" class="ASer-filter-select">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="suspended">Suspended</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <select id="VEN-typeFilter" class="ASer-filter-select">
+                <option value="">All Types</option>
+                <option value="individual">Individual</option>
+                <option value="company">Company</option>
+                <option value="agency">Agency</option>
+            </select>
+
+            <select id="VEN-sortBy" class="ASer-filter-select">
+                <option value="-created_at">Newest First</option>
+                <option value="name">Name A-Z</option>
+                <option value="-average_rating">Highest Rated</option>
+                <option value="-total_ratings">Most Reviewed</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- Vendors Table -->
+<div class="soc-container">
+    <div class="soc-table-wrapper">
+        <table class="soc-table">
+            <thead class="soc-thead">
+                <tr class="soc-header-row">
+                    <th class="soc-th">Vendor Name</th>
+                    <th class="soc-th">Type</th>
+                    <th class="soc-th">Contact</th>
+                    <th class="soc-th">Location</th>
+                    <th class="soc-th">Status</th>
+                    <th class="soc-th">Rating</th>
+                    <th class="soc-th">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="soc-tbody" id="VEN-vendorsTableBody">
+                <!-- Rows will be dynamically loaded -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty State -->
+    <div class="soc-empty-state" id="VEN-emptyState" style="display: none;">
+        <i class="fas fa-user-tie soc-empty-icon"></i>
+        <h3 class="soc-empty-title">No Vendors Found</h3>
+        <p class="soc-empty-text">Start by creating your first vendor</p>
+        <button class="soc-empty-btn" onclick="document.getElementById('VEN-createVendorBtn').click()">
+            <i class="fas fa-plus"></i>
+            Create Vendor
+        </button>
+    </div>
+</div>
+
+<!-- Vendor Creation Modal -->
+<div class="SER-modal-overlay" id="VEN-vendorModal">
+    <div class="SER-modal-container" style="max-width: 1000px; max-height: 90vh; overflow-y: auto;">
+
+        <!-- Modal Header -->
+        <div class="SER-modal-header">
+            <div class="SER-header-left">
+                <h2 class="SER-modal-title" id="VEN-modalTitle">Create Vendor</h2>
+            </div>
+            <button type="button" class="SER-close-btn" id="VEN-closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="SER-modal-body">
+            <form id="VEN-vendorForm">
+
+                <!-- USER ACCOUNT SECTION -->
+                <div class="SER-form-section">
+                    <div class="SER-section-header">
+                        <i class="fas fa-user-circle SER-section-icon"></i>
+                        <h3 class="SER-section-title">Account Information</h3>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Username</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="username"
+                                id="VEN-username"
+                                required
+                                readonly
+                                placeholder="Enter unique username">
+                            <small class="SER-help-text">Auto-generated or provided</small>
+                        </div>
+
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Email</label>
+                            <input
+                                type="email"
+                                class="SER-form-input"
+                                name="email"
+                                required
+                                placeholder="vendor@example.com">
+                        </div>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Password</label>
+                            <input
+                                type="password"
+                                class="SER-form-input"
+                                name="password"
+                                id="VEN-password"
+                                required
+                                placeholder="Enter strong password">
+                            <small class="SER-help-text">Minimum 8 characters</small>
+                        </div>
+
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Confirm Password</label>
+                            <input
+                                type="password"
+                                class="SER-form-input"
+                                name="confirm_password"
+                                id="VEN-confirmPassword"
+                                required
+                                placeholder="Re-enter password">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BASIC INFORMATION -->
+                <div class="SER-form-section">
+                    <div class="SER-section-header">
+                        <i class="fas fa-info-circle SER-section-icon"></i>
+                        <h3 class="SER-section-title">Basic Information</h3>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">First Name</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="first_name"
+                                required
+                                placeholder="Enter first name">
+                        </div>
+
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Last Name</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="last_name"
+                                required
+                                placeholder="Enter last name">
+                        </div>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Phone Number</label>
+                            <input
+                                type="tel"
+                                class="SER-form-input"
+                                name="phone_number"
+                                required
+                                placeholder="+91 9876543210"
+                                pattern="^\+?[0-9]{10,15}$">
+                        </div>
+
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label">Registration Number</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="registration_number"
+                                placeholder="Business registration (optional)">
+                        </div>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label">Years of Experience</label>
+                            <input
+                                type="number"
+                                class="SER-form-input"
+                                name="years_of_experience"
+                                min="0"
+                                max="100"
+                                value="0"
+                                placeholder="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT INFORMATION -->
+                <div class="SER-form-section">
+                    <div class="SER-section-header">
+                        <i class="fas fa-phone SER-section-icon"></i>
+                        <h3 class="SER-section-title">Contact Information</h3>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label">Secondary Contact Phone</label>
+                            <input
+                                type="tel"
+                                class="SER-form-input"
+                                name="secondary_contact_phone"
+                                placeholder="+91 9876543210"
+                                pattern="^\+?[0-9]{10,15}$">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMERGENCY CONTACT INFORMATION -->
+                <div class="SER-form-section">
+                    <div class="SER-section-header">
+                        <i class="fas fa-exclamation-triangle SER-section-icon"></i>
+                        <h3 class="SER-section-title">Emergency Contact Information</h3>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Emergency Contact Name</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="Emergency_contact_name"
+                                required
+                                placeholder="Enter emergency contact person name">
+                        </div>
+
+                        <div class="SER-form-group SER-col-half">
+                            <label class="SER-form-label SER-required">Emergency Contact Phone</label>
+                            <input
+                                type="tel"
+                                class="SER-form-input"
+                                name="Emergency_contact_phone"
+                                required
+                                placeholder="+91 9876543210"
+                                pattern="^\+?[0-9]{10,15}$">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADDRESS INFORMATION -->
+                <div class="SER-form-section">
+                    <div class="SER-section-header">
+                        <i class="fas fa-map-marker-alt SER-section-icon"></i>
+                        <h3 class="SER-section-title">Address Information</h3>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-full">
+                            <label class="SER-form-label SER-required">Address Line 1</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="address_line_1"
+                                required
+                                placeholder="Street address">
+                        </div>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-full">
+                            <label class="SER-form-label">Address Line 2</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="address_line_2"
+                                placeholder="Apartment, suite, etc. (optional)">
+                        </div>
+                    </div>
+
+                    <div class="SER-form-row">
+                        <div class="SER-form-group SER-col-third">
+                            <label class="SER-form-label SER-required">City</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="city"
+                                required
+                                placeholder="Enter city">
+                        </div>
+
+                        <div class="SER-form-group SER-col-third">
+                            <label class="SER-form-label SER-required">State</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="state"
+                                required
+                                placeholder="Enter state">
+                        </div>
+
+                        <div class="SER-form-group SER-col-third">
+                            <label class="SER-form-label SER-required">Pincode</label>
+                            <input
+                                type="text"
+                                class="SER-form-input"
+                                name="pincode"
+                                required
+                                placeholder="123456"
+                                pattern="[0-9]{6}"
+                                maxlength="6">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATUS -->
+                <div class="SER-form-section">
+                    <div class="SER-section-header">
+                        <i class="fas fa-toggle-on SER-section-icon"></i>
+                        <h3 class="SER-section-title">Status</h3>
+                    </div>
+
+                    <div class="SER-form-group">
+                        <label class="SER-checkbox-label">
+                            <input type="checkbox" name="is_active" checked>
+                            <span>Active</span>
+                        </label>
+                        <small class="SER-help-text">
+                            Vendor will be available for service assignments
+                        </small>
+                    </div>
+                </div>
+
+                <input type="hidden" name="vendor_id" id="VEN-vendorId">
+
+            </form>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="SER-modal-footer">
+            <button type="button" class="SER-cancel-btn" id="VEN-cancelBtn">
+                Cancel
+            </button>
+
+            <button type="button" class="SER-save-btn" id="VEN-saveBtn">
+                <i class="fas fa-save"></i>
+                <span id="VEN-saveBtnText">Create Vendor</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Vendor Detail Modal -->
+<div class="soc-detail-modal" id="VEN-detailModal">
+    <div class="soc-detail-container">
+        <!-- Modal Header -->
+        <div class="soc-detail-header">
+            <div class="soc-detail-header-content">
+                <div class="soc-detail-icon-wrapper">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="soc-detail-header-text">
+                    <h2 class="soc-detail-title" id="VEN-detailName">Loading...</h2>
+                    <p class="soc-detail-subtitle" id="VEN-detailType">Vendor Type</p>
+                </div>
+            </div>
+            <button class="soc-detail-close" onclick="window.VendorManager.closeVendorDetail()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="soc-detail-body">
+            <!-- Vendor Status Card -->
+            <div class="soc-detail-status-card">
+                <div class="soc-status-badge" id="VEN-detailStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>Active</span>
+                </div>
+                <button class="soc-toggle-status-btn" id="VEN-toggleStatusBtn">
+                    <i class="fas fa-power-off"></i>
+                    Deactivate Vendor
+                </button>
+            </div>
+
+            <!-- Vendor Information -->
+            <div class="soc-detail-section">
+                <div class="soc-section-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Vendor Information</h3>
+                </div>
+                <div class="soc-info-grid">
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-user"></i>
+                            Contact Person
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailContact">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-phone"></i>
+                            Primary Phone
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailPhone">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-phone-alt"></i>
+                            Secondary Phone
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailSecondaryPhone">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailEmail">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-certificate"></i>
+                            Registration No.
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailRegNo">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Location
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailLocation">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-map"></i>
+                            Full Address
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailAreas">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-briefcase"></i>
+                            Experience
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailExperience">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-star"></i>
+                            Average Rating
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailRating">-</div>
+                    </div>
+                    <div class="soc-info-item">
+                        <div class="soc-info-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            Created On
+                        </div>
+                        <div class="soc-info-value" id="VEN-detailCreatedAt">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <div class="soc-detail-section">
+                <div class="soc-section-header">
+                    <i class="fas fa-concierge-bell"></i>
+                    <h3>Services Offered</h3>
+                    <span class="soc-service-count" id="VEN-serviceCount">0 Services Available</span>
+                </div>
+
+                <!-- Service Search -->
+                <div class="soc-service-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search services..." id="VEN-serviceSearchInput">
+                </div>
+
+                <!-- Services List -->
+                <div class="soc-services-list" id="VEN-servicesList">
+                    <!-- Services will be loaded here -->
+                    <div class="soc-services-loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading services...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+
+<script src="{% static 'js/admin_vendor.js' %}"></script>
+{% endblock %}

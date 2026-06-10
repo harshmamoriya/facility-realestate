@@ -1,0 +1,463 @@
+{% extends 'society_admin/societyadmin_base.html' %}
+{% load static %}
+
+{% block title %}Document Management - Society Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/societyadmin_doc.css' %}">
+<style>
+    .layout-container {
+        grid-template-columns: 280px 1fr !important;
+        grid-template-areas: 
+            "sidebar header"
+            "sidebar main" !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="SADoc-container">
+        <!-- Page Header -->
+        <div class="SADoc-page-header">
+            <div class="SADoc-header-content">
+                <div class="SADoc-header-text">
+                    <h1 class="SADoc-page-title">
+                        <i class="fas fa-file-contract"></i>
+                        Document Management
+                    </h1>
+                    <p class="SADoc-page-subtitle">Create templates, assign to residents, and manage document approvals</p>
+                </div>
+                <button class="SADoc-btn-create" id="createTemplateBtn">
+                    <i class="fas fa-plus"></i>
+                    Create Template
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="SADoc-stats-grid">
+            <div class="SADoc-stat-card pending">
+                <div class="SADoc-stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="SADoc-stat-content">
+                    <h2 class="SADoc-stat-value" id="statPendingUpload">0</h2>
+                    <p class="SADoc-stat-label">Pending Upload</p>
+                </div>
+                <div class="SADoc-stat-trend">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Awaiting submission</span>
+                </div>
+            </div>
+
+            <div class="SADoc-stat-card review">
+                <div class="SADoc-stat-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="SADoc-stat-content">
+                    <h2 class="SADoc-stat-value" id="statUnderReview">0</h2>
+                    <p class="SADoc-stat-label">Under Review</p>
+                </div>
+                <div class="SADoc-stat-trend warning">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Needs attention</span>
+                </div>
+            </div>
+
+            <div class="SADoc-stat-card expired">
+                <div class="SADoc-stat-icon">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <div class="SADoc-stat-content">
+                    <h2 class="SADoc-stat-value" id="statExpired">0</h2>
+                    <p class="SADoc-stat-label">Expired</p>
+                </div>
+                <div class="SADoc-stat-trend warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Renewal required</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="SADoc-filters-section">
+            <div class="SADoc-search-box">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    class="SADoc-search-input" 
+                    id="searchInput" 
+                    placeholder="Search templates by name..."
+                >
+            </div>
+
+            <div class="SADoc-filter-group">
+                <select class="SADoc-filter-select" id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <select class="SADoc-filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="identity">Identity Proof</option>
+                    <option value="ownership">Ownership Documents</option>
+                    <option value="vehicle">Vehicle Documents</option>
+                    <option value="police_verification">Police Verification</option>
+                    <option value="tenant_agreement">Tenant Agreement</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <select class="SADoc-filter-select" id="sortBy">
+                    <option value="created_at_desc">Newest First</option>
+                    <option value="created_at_asc">Oldest First</option>
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="name_desc">Name (Z-A)</option>
+                </select>
+
+                <button class="SADoc-filter-reset" id="resetFilters">
+                    <i class="fas fa-redo"></i>
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Templates Section -->
+        <div class="SADoc-templates-section">
+            <div class="SADoc-section-header">
+                <h2 class="SADoc-section-title">
+                    <i class="fas fa-folder-open"></i>
+                    Document Templates
+                </h2>
+                <span class="SADoc-template-count" id="templateCount">0 templates</span>
+            </div>
+
+            <div class="SADoc-templates-list" id="templatesList">
+                <!-- Templates will be rendered here by JavaScript -->
+                <div class="SADoc-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="SADoc-pagination" id="pagination">
+                <!-- Pagination will be rendered here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Template Modal -->
+    <div class="SADoc-modal" id="templateModal">
+        <div class="SADoc-modal-dialog">
+            <div class="SADoc-modal-content">
+                <div class="SADoc-modal-header">
+                    <h3 class="SADoc-modal-title" id="templateModalTitle">
+                        <i class="fas fa-file-medical"></i>
+                        Create Document Template
+                    </h3>
+                    <button class="SADoc-modal-close" id="closeTemplateModalBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="templateForm">
+                    <div class="SADoc-modal-body">
+                        <input type="hidden" id="templateId" name="templateId">
+
+                        <div class="SADoc-form-row">
+                            <div class="SADoc-form-group">
+                                <label class="SADoc-form-label">
+                                    Template Name <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="SADoc-form-input" 
+                                    id="templateName" 
+                                    name="templateName" 
+                                    placeholder="e.g., Aadhar Card"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="SADoc-form-group">
+                            <label class="SADoc-form-label">Description</label>
+                            <textarea 
+                                class="SADoc-form-textarea" 
+                                id="templateDescription" 
+                                name="templateDescription" 
+                                placeholder="Brief description of the document requirement"
+                            ></textarea>
+                        </div>
+
+                        <div class="SADoc-form-row">
+                            <div class="SADoc-form-group">
+                                <label class="SADoc-form-label">
+                                    Due Days <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="number" 
+                                    class="SADoc-form-input" 
+                                    id="templateDueDays" 
+                                    name="templateDueDays" 
+                                    value="7"
+                                    min="1"
+                                    required
+                                >
+                                <small class="SADoc-form-help">Number of days to submit after assignment</small>
+                            </div>
+
+                            <div class="SADoc-form-group">
+                                <label class="SADoc-form-label">
+                                    Max File Size (MB)
+                                </label>
+                                <input 
+                                    type="number" 
+                                    class="SADoc-form-input" 
+                                    id="templateMaxSize" 
+                                    name="templateMaxSize" 
+                                    value="5"
+                                    min="1"
+                                    max="50"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="SADoc-form-group">
+                            <label class="SADoc-form-label">Allowed File Types</label>
+                            <input 
+                                type="text" 
+                                class="SADoc-form-input" 
+                                id="templateFileTypes" 
+                                name="templateFileTypes" 
+                                value="pdf,jpg,jpeg,png"
+                                placeholder="pdf,jpg,jpeg,png"
+                            >
+                            <small class="SADoc-form-help">Comma-separated file extensions</small>
+                        </div>
+
+                        <div class="SADoc-form-checkboxes">
+                            <label class="SADoc-checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    class="SADoc-checkbox" 
+                                    id="templateMandatory" 
+                                    name="templateMandatory"
+                                >
+                                <div class="SADoc-checkbox-text">
+                                    <strong>Mandatory Document</strong>
+                                    <small>This document is required for all residents</small>
+                                </div>
+                            </label>
+
+                            <label class="SADoc-checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    class="SADoc-checkbox" 
+                                    id="templateHasExpiry" 
+                                    name="templateHasExpiry"
+                                >
+                                <div class="SADoc-checkbox-text">
+                                    <strong>Has Expiry Date</strong>
+                                    <small>Document requires expiry date tracking</small>
+                                </div>
+                            </label>
+
+                            <label class="SADoc-checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    class="SADoc-checkbox" 
+                                    id="templateActive" 
+                                    name="templateActive"
+                                    checked
+                                >
+                                <div class="SADoc-checkbox-text">
+                                    <strong>Active Template</strong>
+                                    <small>Template is active and can be assigned</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="SADoc-modal-footer">
+                        <button type="button" class="SADoc-btn-secondary" id="cancelTemplateBtn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" class="SADoc-btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Template
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign to Residents Modal -->
+    <div class="SADoc-modal" id="assignModal">
+        <div class="SADoc-modal-dialog SADoc-modal-large">
+            <div class="SADoc-modal-content">
+                <div class="SADoc-modal-header">
+                    <h3 class="SADoc-modal-title">
+                        <i class="fas fa-user-plus"></i>
+                        Assign Document to Residents
+                    </h3>
+                    <button class="SADoc-modal-close" id="closeAssignModalBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="assignForm">
+                    <div class="SADoc-modal-body">
+                        <input type="hidden" id="assignTemplateId" name="assignTemplateId">
+
+                        <div class="SADoc-assign-info">
+                            <p>
+                                <strong>Template:</strong> 
+                                <span id="assignTemplateName"></span>
+                            </p>
+                        </div>
+
+                        <div class="SADoc-form-group">
+                            <label class="SADoc-form-label">Search Residents</label>
+                            <div class="SADoc-resident-search">
+                                <i class="fas fa-search"></i>
+                                <input 
+                                    type="text" 
+                                    class="SADoc-form-input" 
+                                    id="residentSearch" 
+                                    placeholder="Search by name, flat number..."
+                                >
+                            </div>
+                        </div>
+
+                        <div class="SADoc-form-group">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <label class="SADoc-form-label" style="margin-bottom: 0;">
+                                    Select Residents
+                                    <span id="selectionCount" style="color: var(--primary-color); font-weight: 600; margin-left: 8px;">0 of 0 selected</span>
+                                </label>
+                                <div style="display: flex; gap: 8px;">
+                                    <button 
+                                        type="button" 
+                                        class="SADoc-btn-select-all"
+                                        onclick="selectAllResidents()"
+                                    >
+                                        <i class="fas fa-check-square"></i>
+                                        Select All
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        class="SADoc-btn-unselect-all"
+                                        onclick="unselectAllResidents()"
+                                    >
+                                        <i class="fas fa-square"></i>
+                                        Unselect All
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="SADoc-residents-list" id="residentsList">
+                                <!-- Residents will be rendered here -->
+                                <div class="SADoc-loading">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="SADoc-modal-footer">
+                        <button type="button" class="SADoc-btn-secondary" id="cancelAssignBtn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" class="SADoc-btn-primary">
+                            <i class="fas fa-check"></i>
+                            Assign to Selected
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Document Modal -->
+    <div class="SADoc-modal" id="reviewModal">
+        <div class="SADoc-modal-dialog SADoc-modal-large">
+            <div class="SADoc-modal-content">
+                <div class="SADoc-modal-header">
+                    <h3 class="SADoc-modal-title">
+                        <i class="fas fa-file-alt"></i>
+                        Review Document
+                    </h3>
+                    <button class="SADoc-modal-close" id="closeReviewModalBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="SADoc-modal-body">
+                    <!-- Document details will be rendered here -->
+                    <div class="SADoc-review-header">
+                        <div class="SADoc-review-grid">
+                            <div class="SADoc-review-item">
+                                <label>Resident Name</label>
+                                <div class="value" id="reviewResidentName">-</div>
+                            </div>
+                            <div class="SADoc-review-item">
+                                <label>Flat Number</label>
+                                <div class="value" id="reviewFlatNumber">-</div>
+                            </div>
+                            <div class="SADoc-review-item">
+                                <label>Document Type</label>
+                                <div class="value" id="reviewDocType">-</div>
+                            </div>
+                            <div class="SADoc-review-item">
+                                <label>Uploaded Date</label>
+                                <div class="value" id="reviewUploadDate">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="SADoc-document-preview">
+                        <div class="SADoc-preview-header">
+                            <h4 class="SADoc-preview-title">
+                                <i class="fas fa-file"></i>
+                                Document Preview
+                            </h4>
+                            <button class="SADoc-download-btn" id="downloadDocBtn">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                        <div class="SADoc-preview-content" id="documentPreview">
+                            <!-- Preview will be rendered here -->
+                        </div>
+                    </div>
+
+                    <div class="SADoc-review-actions">
+                        <textarea 
+                            class="SADoc-form-textarea" 
+                            id="reviewComments" 
+                            placeholder="Add comments or rejection reason (optional)..."
+                        ></textarea>
+                        <div class="SADoc-review-buttons">
+                            <button class="SADoc-btn-approve" id="approveDocBtn">
+                                <i class="fas fa-check"></i>
+                                Approve
+                            </button>
+                            <button class="SADoc-btn-reject" id="rejectDocBtn">
+                                <i class="fas fa-times"></i>
+                                Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/societyadmin_doc.js' %}"></script>
+{% endblock %}

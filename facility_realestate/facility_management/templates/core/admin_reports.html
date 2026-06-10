@@ -1,0 +1,205 @@
+{% extends 'core/app_admin_base.html' %}
+
+{% block content %}
+
+<div class="reports-container">
+
+    <div class="page-header">
+        <h2>Reports Dashboard</h2>
+        <p>Generate and manage all system reports</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="report-filters">
+        <input type="date" id="fromDate">
+
+        <input type="date" id="toDate">
+
+        <select id="reportType">
+            <option value="">All Reports</option>
+            <option value="vendor">Vendor Reports</option>
+            <option value="service">Service Reports</option>
+            <option value="society">Society Reports</option>
+            <option value="resident">Resident Reports</option>
+            <option value="complaint">Complaint Reports</option>
+        </select>
+
+        <button class="generate-btn">
+            Generate Report
+        </button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>150</h3>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="card">
+            <h3>25</h3>
+            <p>Generated Today</p>
+        </div>
+
+        <div class="card">
+            <h3>12</h3>
+            <p>Pending Reports</p>
+        </div>
+
+        <div class="card">
+            <h3>113</h3>
+            <p>Downloaded Reports</p>
+        </div>
+
+    </div>
+
+    <!-- Recent Reports -->
+    <div class="table-container">
+
+        <h3>Recent Reports</h3>
+
+        <table class="report-table">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Module</th>
+                    <th>Report Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>02-06-2026</td>
+                    <td>Vendor</td>
+                    <td>Vendor Performance Report</td>
+                    <td>Generated</td>
+                </tr>
+
+                <tr>
+                    <td>02-06-2026</td>
+                    <td>Society</td>
+                    <td>Society Summary Report</td>
+                    <td>Generated</td>
+                </tr>
+
+                <tr>
+                    <td>01-06-2026</td>
+                    <td>Finance</td>
+                    <td>Revenue Report</td>
+                    <td>Pending</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="report-actions">
+
+        <button class="action-btn">
+            Export Excel
+        </button>
+
+        <button class="action-btn">
+            Export PDF
+        </button>
+
+    </div>
+
+</div>
+
+<style>
+
+.reports-container{
+    padding:20px;
+}
+
+.page-header{
+    margin-bottom:20px;
+}
+
+.page-header h2{
+    margin:0;
+}
+
+.report-filters{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.report-filters input,
+.report-filters select{
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.generate-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.summary-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.card h3{
+    margin:0;
+    font-size:28px;
+}
+
+.table-container{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.report-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.report-table th,
+.report-table td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+}
+
+.report-actions{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+.action-btn{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+</style>
+
+{% endblock %}

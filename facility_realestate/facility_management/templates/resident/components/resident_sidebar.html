@@ -1,0 +1,172 @@
+<!-- Sidebar Navigation -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-building"></i>
+            <span class="logo-text">SunShine</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="sidebar-content">
+        <!-- User Profile Section -->
+        <div class="sidebar-profile">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" alt="Profile">
+            <div class="profile-info">
+                <h4>Rajesh Kumar</h4>
+                <p>Flat A-304, Tower B</p>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="sidebar-nav">
+            <div class="nav-section active-section">
+                <h5>Main</h5>
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#dashboard" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#profile" class="nav-link">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h5>Services</h5>
+                <ul>
+                    <li class="nav-item">
+                        <a href="{% url 'resident_service_view' %}" class="nav-link">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Service Requests</span>
+                            <span class="badge">5</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#maintenance" class="nav-link">
+                            <i class="fas fa-tools"></i>
+                            <span>Maintenance</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#complaints" class="nav-link">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Complaints</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h5>Payments</h5>
+                <ul>
+                    <li class="nav-item">
+                        <a href="#payments" class="nav-link">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#bills" class="nav-link">
+                            <i class="fas fa-receipt"></i>
+                            <span>Bills & Invoices</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h5>Community</h5>
+                <ul>
+                    <li class="nav-item">
+                        <a href="#notices" class="nav-link">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Notices</span>
+                            <span class="badge new">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#events" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Events</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#directory" class="nav-link">
+                            <i class="fas fa-address-book"></i>
+                            <span>Directory</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h5>Facilities</h5>
+                <ul>
+                    <li class="nav-item">
+                        <a href="#amenities" class="nav-link">
+                            <i class="fas fa-swimming-pool"></i>
+                            <span>Amenity Booking</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#parking" class="nav-link">
+                            <i class="fas fa-car"></i>
+                            <span>Parking</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#visitors" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Visitor Management</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h5>Emergency</h5>
+                <ul>
+                    <li class="nav-item">
+                        <a href="#emergency" class="nav-link emergency">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Emergency Contacts</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Bottom Actions -->
+        <div class="sidebar-footer">
+            <div class="settings-section">
+                <a href="#settings" class="settings-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#help" class="help-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+            </div>
+            
+            <div class="logout-section">
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>

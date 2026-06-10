@@ -1,0 +1,1165 @@
+/* =========================================
+   RESIDENT SERVICE PAGE STYLES
+   Primary Color: #10b981 (Emerald Green)
+   ========================================= */
+
+:root {
+    --RESser-primary: #10b981;
+    --RESser-primary-dark: #059669;
+    --RESser-primary-light: #34d399;
+    --RESser-secondary: #6366f1;
+    --RESser-danger: #ef4444;
+    --RESser-warning: #f59e0b;
+    --RESser-success: #10b981;
+    --RESser-info: #3b82f6;
+    --RESser-dark: #1f2937;
+    --RESser-light: #f9fafb;
+    --RESser-border: #e5e7eb;
+    --RESser-text: #374151;
+    --RESser-text-light: #6b7280;
+    --RESser-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --RESser-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Container */
+.RESser-container {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* Page Header */
+.RESser-page-header {
+    margin-bottom: 2rem;
+}
+
+.RESser-page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--RESser-dark);
+    margin: 0 0 0.5rem 0;
+}
+
+.RESser-page-subtitle {
+    font-size: 1rem;
+    color: var(--RESser-text-light);
+    margin: 0;
+}
+
+/* Top Section Layout */
+.RESser-top-section {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Create Service Box */
+.RESser-create-box {
+    background: white;
+    border-radius: 1rem;
+    padding: 2.5rem;
+    box-shadow: var(--RESser-shadow-lg);
+    border: 2px solid var(--RESser-primary-light);
+    transition: all 0.3s ease;
+}
+
+.RESser-create-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.RESser-create-content {
+    text-align: center;
+}
+
+.RESser-create-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--RESser-primary-light), var(--RESser-primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.RESser-create-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.RESser-create-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--RESser-dark);
+    margin: 0 0 1rem 0;
+}
+
+.RESser-create-description {
+    font-size: 1rem;
+    color: var(--RESser-text);
+    line-height: 1.6;
+    margin: 0 0 2rem 0;
+}
+
+/* Buttons */
+.RESser-btn-create {
+    background: linear-gradient(135deg, var(--RESser-primary), var(--RESser-primary-dark));
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.RESser-btn-create:hover {
+    background: linear-gradient(135deg, var(--RESser-primary-dark), var(--RESser-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.RESser-btn-primary {
+    background: var(--RESser-primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.RESser-btn-primary:hover {
+    background: var(--RESser-primary-dark);
+    transform: translateY(-1px);
+}
+
+.RESser-btn-secondary {
+    background: white;
+    color: var(--RESser-text);
+    border: 2px solid var(--RESser-border);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.RESser-btn-secondary:hover {
+    background: var(--RESser-light);
+    border-color: var(--RESser-primary);
+}
+
+/* Stats Box */
+.RESser-stats-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.RESser-stat-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--RESser-shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.RESser-stat-card:hover {
+    transform: translateX(4px);
+    box-shadow: var(--RESser-shadow-lg);
+}
+
+.RESser-stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.RESser-stat-pending {
+    background: linear-gradient(135deg, #fef3c7, #fbbf24);
+    color: #92400e;
+}
+
+.RESser-stat-completed {
+    background: linear-gradient(135deg, #d1fae5, var(--RESser-primary-light));
+    color: #065f46;
+}
+
+.RESser-stat-info {
+    flex: 1;
+}
+
+.RESser-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--RESser-dark);
+    margin: 0 0 0.25rem 0;
+}
+
+.RESser-stat-label {
+    font-size: 0.875rem;
+    color: var(--RESser-text-light);
+    margin: 0;
+}
+
+/* Section */
+.RESser-section {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--RESser-shadow);
+}
+
+.RESser-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--RESser-border);
+}
+
+.RESser-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--RESser-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.RESser-section-title i {
+    color: var(--RESser-primary);
+}
+
+.RESser-badge {
+    background: var(--RESser-primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Requests Grid */
+.RESser-requests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.RESser-request-card {
+    background: linear-gradient(135deg, #ffffff, #f9fafb);
+    border: 2px solid var(--RESser-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.RESser-request-card:hover {
+    border-color: var(--RESser-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--RESser-shadow-lg);
+}
+
+.RESser-request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.RESser-request-id {
+    font-size: 0.875rem;
+    color: var(--RESser-text-light);
+    font-weight: 600;
+}
+
+.RESser-request-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.RESser-status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.RESser-status-progress {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.RESser-status-completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.RESser-status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.RESser-request-service {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--RESser-dark);
+    margin: 0 0 0.5rem 0;
+}
+
+.RESser-request-category {
+    font-size: 0.875rem;
+    color: var(--RESser-text-light);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.RESser-request-date {
+    font-size: 0.875rem;
+    color: var(--RESser-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.RESser-request-date i {
+    color: var(--RESser-primary);
+}
+
+.RESser-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--RESser-text-light);
+}
+
+.RESser-empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--RESser-border);
+}
+
+.RESser-empty-state p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Table Controls */
+.RESser-table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.RESser-search-box {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+}
+
+.RESser-search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--RESser-text-light);
+}
+
+.RESser-search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    border: 2px solid var(--RESser-border);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.RESser-search-input:focus {
+    outline: none;
+    border-color: var(--RESser-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.RESser-filters {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.RESser-filter-select {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--RESser-border);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.RESser-filter-select:focus {
+    outline: none;
+    border-color: var(--RESser-primary);
+}
+
+/* Table */
+.RESser-table-wrapper {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    border: 1px solid var(--RESser-border);
+}
+
+.RESser-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.RESser-table thead {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+.RESser-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--RESser-dark);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--RESser-border);
+}
+
+.RESser-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--RESser-border);
+    color: var(--RESser-text);
+    font-size: 0.875rem;
+}
+
+.RESser-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.RESser-table tbody tr:hover {
+    background-color: #f0fdf4;
+}
+
+.RESser-table-empty {
+    text-align: center;
+    padding: 3rem !important;
+    color: var(--RESser-text-light);
+}
+
+.RESser-table-empty i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--RESser-border);
+}
+
+.RESser-table-empty p {
+    margin: 0;
+}
+
+.RESser-action-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--RESser-primary);
+    color: white;
+}
+
+.RESser-action-btn:hover {
+    background: var(--RESser-primary-dark);
+    transform: scale(1.05);
+}
+
+/* Pagination */
+.RESser-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.RESser-pagination button {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--RESser-border);
+    background: white;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.RESser-pagination button:hover:not(:disabled) {
+    border-color: var(--RESser-primary);
+    color: var(--RESser-primary);
+}
+
+.RESser-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.RESser-pagination button.active {
+    background: var(--RESser-primary);
+    color: white;
+    border-color: var(--RESser-primary);
+}
+
+        /* Modal */
+        .RESser-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .RESser-modal.active {
+            display: flex;
+        }
+
+        .RESser-modal-content {
+            background: white;
+            border-radius: 1.25rem;
+            max-width: 900px;
+            width: 95%;
+            max-height: 95vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .RESser-modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--RESser-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 1.25rem 1.25rem 0 0;
+        }
+
+        .RESser-modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--RESser-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .RESser-modal-title i {
+            color: var(--RESser-primary);
+        }
+
+        .RESser-modal-close {
+            background: white;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--RESser-text-light);
+            cursor: pointer;
+            padding: 0.625rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .RESser-modal-close:hover {
+            background: var(--RESser-danger);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .RESser-modal-body {
+            padding: 2rem;
+        }
+
+        /* Form Progress */
+        .RESser-form-progress {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--RESser-border);
+        }
+
+        .RESser-progress-step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--RESser-light);
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .RESser-progress-step.active {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border: 2px solid var(--RESser-primary);
+        }
+
+        .RESser-progress-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--RESser-text-light);
+        }
+
+        .RESser-progress-step.active .RESser-progress-number {
+            background: var(--RESser-primary);
+            color: white;
+        }
+
+        .RESser-progress-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--RESser-text-light);
+        }
+
+        .RESser-progress-step.active .RESser-progress-text {
+            color: var(--RESser-dark);
+        }
+
+        /* Form */
+        .RESser-form-group {
+            margin-bottom: 2rem;
+        }
+
+        .RESser-form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--RESser-dark);
+            margin-bottom: 0.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .RESser-form-label .required {
+            color: var(--RESser-danger);
+            margin-left: 0.25rem;
+        }
+
+        .RESser-form-input,
+        .RESser-form-select,
+        .RESser-form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--RESser-border);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .RESser-form-input:focus,
+        .RESser-form-select:focus,
+        .RESser-form-textarea:focus {
+            outline: none;
+            border-color: var(--RESser-primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .RESser-form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        /* Calendar Section */
+        .RESser-date-time-section {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .RESser-section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--RESser-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .RESser-section-title i {
+            color: var(--RESser-primary);
+        }
+
+        .RESser-calendar-scroll {
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .RESser-calendar-container {
+            display: flex;
+            gap: 0.75rem;
+            min-width: min-content;
+        }
+
+        .RESser-calendar-date {
+            min-width: 80px;
+            padding: 1rem 0.75rem;
+            background: white;
+            border: 2px solid var(--RESser-border);
+            border-radius: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+        }
+
+        .RESser-calendar-date:hover {
+            border-color: var(--RESser-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.15);
+        }
+
+        .RESser-calendar-date.today {
+            border-color: var(--RESser-secondary);
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+        }
+
+        .RESser-calendar-date.selected {
+            background: linear-gradient(135deg, var(--RESser-primary), var(--RESser-primary-dark));
+            border-color: var(--RESser-primary-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.3);
+        }
+
+        .RESser-calendar-day {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--RESser-text-light);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .RESser-calendar-date.today .RESser-calendar-day {
+            color: var(--RESser-secondary);
+        }
+
+        .RESser-calendar-date.selected .RESser-calendar-day {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .RESser-calendar-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--RESser-dark);
+        }
+
+        .RESser-calendar-date.selected .RESser-calendar-number {
+            color: white;
+        }
+
+        /* Time Slots */
+        .RESser-time-slots-section {
+            display: none;
+        }
+
+        .RESser-time-slots-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .RESser-time-legend {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.8125rem;
+        }
+
+        .RESser-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--RESser-text-light);
+        }
+
+        .RESser-legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .RESser-legend-dot.available {
+            background: var(--RESser-primary);
+        }
+
+        .RESser-legend-dot.unavailable {
+            background: #d1d5db;
+        }
+
+        .RESser-time-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .RESser-time-slot {
+            padding: 1rem 0.75rem;
+            background: white;
+            border: 2px solid var(--RESser-border);
+            border-radius: 0.75rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            color: var(--RESser-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .RESser-time-slot.available:hover {
+            border-color: var(--RESser-primary);
+            background: rgba(16, 185, 129, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+
+        .RESser-time-slot.available.selected {
+            background: linear-gradient(135deg, var(--RESser-primary), var(--RESser-primary-dark));
+            border-color: var(--RESser-primary-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .RESser-time-slot.available.selected::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 0.75rem;
+        }
+
+        .RESser-time-slot.unavailable {
+            background: #f9fafb;
+            border-color: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        /* Selected DateTime Display */
+        .RESser-selected-datetime {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: white;
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--RESser-primary);
+            display: none;
+        }
+
+        .RESser-selected-datetime.show {
+            display: block;
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .RESser-selected-label {
+            font-size: 0.75rem;
+            color: var(--RESser-text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .RESser-selected-value {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--RESser-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .RESser-selected-value i {
+            color: var(--RESser-primary);
+        }
+
+        /* Modal Actions */
+        .RESser-modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--RESser-border);
+        }
+
+        .RESser-btn-primary,
+        .RESser-btn-secondary {
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .RESser-btn-primary {
+            background: linear-gradient(135deg, var(--RESser-primary), var(--RESser-primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .RESser-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .RESser-btn-secondary {
+            background: white;
+            color: var(--RESser-dark);
+            border: 2px solid var(--RESser-border);
+        }
+
+        .RESser-btn-secondary:hover {
+            background: var(--RESser-light);
+            border-color: var(--RESser-dark);
+        }
+
+        /* Demo Button */
+        .demo-button {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--RESser-primary), var(--RESser-primary-dark));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .RESser-modal-content {
+                width: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .RESser-modal-header {
+                padding: 1.5rem;
+            }
+
+            .RESser-modal-title {
+                font-size: 1.375rem;
+            }
+
+            .RESser-modal-body {
+                padding: 1.5rem;
+            }
+
+            .RESser-form-progress {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .RESser-date-time-section {
+                padding: 1.5rem;
+            }
+
+            .RESser-calendar-date {
+                min-width: 70px;
+            }
+
+            .RESser-time-slots-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+
+            .RESser-modal-actions {
+                flex-direction: column;
+            }
+
+            .RESser-modal-actions button {
+                width: 100%;
+            }
+        }
+
+        /* Scrollbar Styling */
+        .RESser-calendar-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .RESser-calendar-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .RESser-calendar-scroll::-webkit-scrollbar-thumb {
+            background: var(--RESser-primary);
+            border-radius: 10px;
+        }
+
+        .RESser-calendar-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--RESser-primary-dark);
+        }
+
+/* Loading State */
+.RESser-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Toast Notification */
+.RESser-toast {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--RESser-shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10000;
+    animation: toastSlideIn 0.3s ease;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.RESser-toast.success {
+    border-left: 4px solid var(--RESser-success);
+}
+
+.RESser-toast.error {
+    border-left: 4px solid var(--RESser-danger);
+}
+
+.RESser-toast-icon {
+    font-size: 1.5rem;
+}
+
+.RESser-toast.success .RESser-toast-icon {
+    color: var(--RESser-success);
+}
+
+.RESser-toast.error .RESser-toast-icon {
+    color: var(--RESser-danger);
+}
+
+.RESser-toast-message {
+    font-weight: 500;
+    color: var(--RESser-dark);
+}

@@ -1,0 +1,361 @@
+{% extends "core/base_admin.html" %}
+{% load static %}
+{% block title %}Service Management - Facility Management{% endblock %}
+
+{% block admin_content %}
+    <header class="ASer-header">
+        <div class="ASer-header-content">
+            <div class="ASer-header-left">
+                <h1 class="ASer-page-title">
+                    <i class="fas fa-tools"></i>
+                    Service Management
+                </h1>
+            </div>
+            <div class="ASer-header-right">
+                    <button class="ASer-status-btn active" data-status="active" id="ASer-activeBtn">
+                        Active
+                    </button>
+                    <button class="ASer-status-btn" data-status="inactive" id="ASer-inactiveBtn">
+                        Inactive
+                    </button>
+            </div>
+        
+        </div>
+    
+        <div class="ASer-header-content ASer-categories-section">
+            <button class="ASer-create-category-btn" id="ASer-createCategoryBtn">
+                <i class="fas fa-plus"></i>
+                <span>Create Category</span>
+            </button>
+            
+            <div class="ASer-categories-grid" id="ASer-categoriesGrid">
+                <!-- Categories will be dynamically loaded here -->
+            </div>
+            
+            <button class="ASer-see-all-btn" id="ASer-seeAllCategories">
+                <span>See All Categories</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Services Grid/List -->
+    <section class="ASer-services-section">
+        <div class="ASer-services-container" id="ASer-servicesContainer">
+            <!-- Service cards will be dynamically generated -->
+        </div>
+    </section>
+
+
+            <div class="ASer-services-header">
+                <button class="ASer-create-btn" id="ASer-createServiceBtn">
+                    <i class="fas fa-plus"></i>
+                    Create Service
+                </button>
+            </div>
+    <!-- Filters and Search Section -->
+    <section class="ASer-filters-section">
+        <div class="ASer-filters-container">
+            <div class="ASer-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="ASer-searchInput" placeholder="Search services...">
+            </div>
+            
+            <div class="ASer-filter-group">
+                <select id="ASer-categoryFilter" class="ASer-filter-select">
+                    <option value="">All Categories</option>
+                    <!-- Categories will be loaded dynamically -->
+                </select>
+                
+                <select id="ASer-pricingFilter" class="ASer-filter-select">
+                    <option value="">All Pricing Types</option>
+                    <option value="fixed">Fixed Price</option>
+                    <option value="hourly">Per Hour</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="per_unit">Per Unit</option>
+                    <option value="negotiable">Negotiable</option>
+                </select>
+                
+                <select id="ASer-sortBy" class="ASer-filter-select">
+                    <option value="name">Sort by Name</option>
+                    <option value="price">Sort by Price</option>
+                    <option value="vendors">Sort by Vendors</option>
+                    <option value="created">Sort by Date</option>
+                </select>
+            </div>
+            
+            <div class="ASer-view-toggles">
+                <button class="ASer-view-btn ASer-active" data-view="grid">
+                    <i class="fas fa-th"></i>
+                </button>
+                <button class="ASer-view-btn" data-view="list">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <div class="tab-container">
+        <!-- Table Wrapper -->
+        <div class="tab-table-wrapper">
+            <table class="tab-table">
+                <thead class="tab-thead">
+                    <tr class="tab-header-row">
+                        <th class="tab-th tab-category-col">Category </th>
+                        <th class="tab-th">Service Name</th>
+                        <th class="tab-th">Created By</th>
+                        <th class="tab-th">Status</th>
+                        <th class="tab-th">Updated On</th>
+                        <th class="tab-th tab-actions-col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="tab-tbody">
+                    
+                    <!-- Service rows will be dynamically generated here -->
+    
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State (Show when no data) -->
+        <div class="tab-empty-state" style="display: none;">
+            <i class="fas fa-inbox tab-empty-icon"></i>
+            <h3 class="tab-empty-title">No Services Found</h3>
+            <p class="tab-empty-text">Start by creating your first service</p>
+        </div>
+    </div>
+    <!-- Service Creation Modal - Add this before </body> -->
+            <div class="SER-modal-overlay" id="SER-serviceModal">
+                <div class="SER-modal-container">
+                    <!-- Modal Header -->
+                    <div class="SER-modal-header">
+                        <div class="SER-header-left">
+                            <h2 class="SER-modal-title">Create Service</h2>
+                        </div>
+                        <button class="SER-close-btn" id="SER-closeModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Modal Body -->
+                    
+                    <div class="SER-modal-body">
+                        <!-- Import Section -->
+                        <div class="SER-import-section">
+                            <p class="SER-import-text">
+                                Quickly import Services by clicking here.
+                            </p>
+                            <button class="SER-import-btn">Import</button>
+                        </div>
+
+                        <!-- Service Details Section -->
+                        <div class="SER-form-section">
+                            <h3 class="SER-section-title">Service Details</h3>
+                            
+                            <!-- Service Name -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label SER-required">Service Name</label>
+                                <input type="text" name="name" class="SER-form-input" placeholder="e.g., House Cleaning, Plumbing Repair" required>
+                            </div>
+
+                            <!-- SKU -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label SER-required">SKU</label>
+                                <input type="text" name="sku" class="SER-form-input" placeholder="e.g., CLEAN-001, PLUMB-002" required>
+                                <small class="SER-help-text">Unique service code</small>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label SER-required">Category</label>
+                                <select name="category" class="SER-form-select" required>
+                                    <option value="">Select Category</option>
+                                    <!-- Categories will be populated dynamically -->
+                                </select>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label">Description</label>
+                                <textarea name="description" class="SER-form-textarea" rows="3" placeholder="Enter service description"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Section -->
+                        <div class="SER-form-section">
+                            <h3 class="SER-section-title">Pricing Details</h3>
+                            
+                            <!-- Pricing Type -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label SER-required">Pricing Type</label>
+                                <select name="pricing_type" id="SER-pricingType" class="SER-form-select" required>
+                                    <option value="">Select Pricing Type</option>
+                                    <option value="fixed">Fixed Price</option>
+                                    <option value="hourly">Per Hour</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="per_unit">Per Unit</option>
+                                    <option value="negotiable">Negotiable</option>
+                                </select>
+                            </div>
+
+                            <!-- Price Field (for non-negotiable) -->
+                            <div class="SER-form-group" id="SER-priceField" style="display: none;">
+                                <label class="SER-form-label SER-required">Price</label>
+                                <div class="SER-input-group">
+                                    <span class="SER-input-prefix">₹</span>
+                                    <input type="number" name="price" class="SER-form-input" placeholder="0.00" min="0" step="0.01">
+                                </div>
+                            </div>
+
+                            <!-- Starts From Field (for negotiable) -->
+                            <div class="SER-form-group" id="SER-startsFromField" style="display: none;">
+                                <label class="SER-form-label SER-required">Starts From</label>
+                                <div class="SER-input-group">
+                                    <span class="SER-input-prefix">₹</span>
+                                    <input type="number" name="starts_from" class="SER-form-input" placeholder="0.00" min="0" step="0.01">
+                                </div>
+                                <small class="SER-help-text">Minimum starting price for negotiation</small>
+                            </div>
+
+                            <!-- Unit Label -->
+                            <div class="SER-form-group" id="SER-unitLabelField" style="display: none;">
+                                <label class="SER-form-label">Unit Label</label>
+                                <input type="text" name="unit_label" class="SER-form-input" placeholder="e.g., per hour, per visit, per sq.ft">
+                                <small class="SER-help-text">Will be auto-filled based on pricing type</small>
+                            </div>
+
+                            <!-- Currency -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label">Currency</label>
+                                <select name="currency" class="SER-form-select">
+                                    <option value="">Select Currency</option>
+                                    <option value="INR" selected>INR (₹)</option>
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Booking Section -->
+                        <div class="SER-form-section">
+                            <h3 class="SER-section-title">Booking Settings</h3>
+                        
+
+                            <!-- Duration (shown when booking required) -->
+                            <div class="SER-form-group" id="SER-durationField">
+                                <label class="SER-form-label SER-required">Estimated Duration (minutes)</label>
+                                <input type="number" name="duration_minutes" class="SER-form-input" placeholder="e.g., 60, 120" min="1" required>
+                                <small class="SER-help-text">How long the service typically takes</small>
+                            </div>
+
+                            <!-- Max Advance Booking Days -->
+                            <div class="SER-form-group" id="SER-advanceBookingDays">
+                                <label class="SER-form-label">Pre Booking Days</label>
+                                <input type="number" name="pre_required_days" class="SER-form-input" placeholder="0" value="0" min="0" max="365">
+                                <small class="SER-help-text">Number of days in advance the service must be booked.</small>
+                            </div>
+                        </div>
+
+                        <!-- Status Section -->
+                        <div class="SER-form-section">
+                            <h3 class="SER-section-title">Status</h3>
+                            
+                            <div class="SER-form-group">
+                                <label class="SER-checkbox-label">
+                                    <input type="checkbox" name="is_active" checked>
+                                    <span>Active</span>
+                                </label>
+                                <small class="SER-help-text">Service will be available for booking</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <div class="SER-modal-footer">
+                        <button class="SER-cancel-btn" id="SER-cancelBtn">Cancel</button>
+                        <button class="SER-save-btn" id="SER-saveBtn">
+                            <i class="fas fa-save"></i> Create Service
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Creation/Edit Modal -->
+            <div class="SER-modal-overlay" id="CAT-categoryModal">
+                <div class="SER-modal-container">
+                    <!-- Modal Header -->
+                    <div class="SER-modal-header">
+                        <div class="SER-header-left">
+                            <h2 class="SER-modal-title" id="CAT-modalTitle">Create Category</h2>
+                        </div>
+                        <button class="SER-close-btn" id="CAT-closeModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Modal Body -->
+                    <div class="SER-modal-body">
+                        <!-- Category Details Section -->
+                        <div class="SER-form-section">
+                            <h3 class="SER-section-title">Category Details</h3>
+                            
+                            <!-- Category Name -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label SER-required">Category Name</label>
+                                <input type="text" name="cat_name" class="SER-form-input" placeholder="e.g., Plumbing, Electrical" required>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label">Description</label>
+                                <textarea name="cat_description" class="SER-form-textarea" rows="3" placeholder="Enter category description"></textarea>
+                            </div>
+
+                            <!-- Icon Selection -->
+                            <div class="SER-form-group">
+                                <label class="SER-form-label">Icon</label>
+                                <select name="cat_icon" class="SER-form-select">
+                                    <option value="">Select Icon</option>
+                                    <option value="fa-wrench">🔧 Wrench (Maintenance)</option>
+                                    <option value="fa-bolt">⚡ Bolt (Electrical)</option>
+                                    <option value="fa-tint">💧 Water Drop (Plumbing)</option>
+                                    <option value="fa-broom">🧹 Broom (Cleaning)</option>
+                                    <option value="fa-shield-alt">🛡️ Shield (Security)</option>
+                                    <option value="fa-leaf">🌿 Leaf (Gardening)</option>
+                                    <option value="fa-paint-roller">🎨 Paint Roller (Painting)</option>
+                                    <option value="fa-truck">🚚 Truck (Moving)</option>
+                                    <option value="fa-tools">🛠️ Tools (Repair)</option>
+                                    <option value="fa-laptop">💻 Laptop (IT Support)</option>
+                                    <option value="fa-fire-extinguisher">🧯 Fire Safety</option>
+                                    <option value="fa-recycle">♻️ Recycle (Waste)</option>
+                                </select>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="SER-form-group">
+                                <label class="SER-checkbox-label">
+                                    <input type="checkbox" name="cat_is_active" checked>
+                                    <span>Active</span>
+                                </label>
+                                <small class="SER-help-text">Category will be available for services</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <div class="SER-modal-footer">
+                        <button class="SER-cancel-btn" id="CAT-cancelBtn">Cancel</button>
+                        <button class="SER-save-btn" id="CAT-saveBtn">
+                            <i class="fas fa-save"></i> <span id="CAT-saveBtnText">Create Category</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/table.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+<script src="{% static 'js/admin_service.js' %}"></script>
+<script src="{% static 'js/enhanced_form_validation.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,299 @@
+{% extends 'resident/resident_base.html' %}
+{% load static %}
+
+{% block title %}My Services - Resident Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/resident_service.css' %}">
+<style>
+    .layout-container {
+        grid-template-columns: 280px 1fr !important;
+        grid-template-areas: 
+            "sidebar header"
+            "sidebar main" !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="RESser-container">
+    <!-- Page Header -->
+    <div class="RESser-page-header">
+        <h1 class="RESser-page-title">Service Requests</h1>
+        <p class="RESser-page-subtitle">Manage and track your service requests</p>
+    </div>
+
+    <!-- Top Section -->
+    <div class="RESser-top-section">
+        <!-- Left: Create Service Box -->
+        <div class="RESser-create-box">
+            <div class="RESser-create-content">
+                <div class="RESser-create-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <h3 class="RESser-create-title">Create New Service Request</h3>
+                <p class="RESser-create-description">
+                    Need help with maintenance, cleaning, or any other service? 
+                    Create a request and we'll connect you with the right service provider.
+                </p>
+                <button class="RESser-btn-create" id="createServiceBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Create Service Request
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Quick Stats -->
+        <div class="RESser-stats-box">
+            <div class="RESser-stat-card">
+                <div class="RESser-stat-icon RESser-stat-pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="RESser-stat-info">
+                    <h4 class="RESser-stat-value" id="pendingCount">0</h4>
+                    <p class="RESser-stat-label">Pending</p>
+                </div>
+            </div>
+            <div class="RESser-stat-card">
+                <div class="RESser-stat-icon RESser-stat-completed">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="RESser-stat-info">
+                    <h4 class="RESser-stat-value" id="completedCount">0</h4>
+                    <p class="RESser-stat-label">Completed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Open Requests Section -->
+    <div class="RESser-section">
+        <div class="RESser-section-header">
+            <h2 class="RESser-section-title">
+                <i class="fas fa-folder-open"></i>
+                Open Requests
+            </h2>
+            <span class="RESser-badge" id="openRequestsBadge">0</span>
+        </div>
+        <div class="RESser-requests-grid" id="openRequestsGrid">
+            <!-- Open requests will be loaded here -->
+            <div class="RESser-empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>No open requests</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request History Section -->
+    <div class="RESser-section">
+        <div class="RESser-section-header">
+            <h2 class="RESser-section-title">
+                <i class="fas fa-history"></i>
+                Request History
+            </h2>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="RESser-table-controls">
+            <div class="RESser-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by service name or ID..." class="RESser-search-input">
+            </div>
+            <div class="RESser-filters">
+                <select id="statusFilter" class="RESser-filter-select">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <select id="sortBy" class="RESser-filter-select">
+                    <option value="date_desc">Newest First</option>
+                    <option value="date_asc">Oldest First</option>
+                    <option value="status">By Status</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="RESser-table-wrapper">
+            <table class="RESser-table" id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Service</th>
+                        <th>Category</th>
+                        <th>Date Requested</th>
+                        <th>Status</th>
+                        <th>Vendor</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                    <!-- Table rows will be loaded here -->
+                    <tr>
+                        <td colspan="7" class="RESser-table-empty">
+                            <i class="fas fa-database"></i>
+                            <p>No request history found</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="RESser-pagination" id="pagination">
+            <!-- Pagination will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Create Service Modal -->
+<div class="RESser-modal" id="createServiceModal">
+        <div class="RESser-modal-content">
+            <div class="RESser-modal-header">
+                <h3 class="RESser-modal-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    Create Service Request
+                </h3>
+                <button class="RESser-modal-close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="RESser-modal-body">
+
+                <form id="createServiceForm">
+                    <!-- Service Category -->
+                    <div class="RESser-form-group">
+                        <label class="RESser-form-label">
+                            Service Category
+                            <span class="required">*</span>
+                        </label>
+                        <select id="serviceCategory" class="RESser-form-select" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+
+                    <!-- Service Type -->
+                    <div class="RESser-form-group">
+                        <label class="RESser-form-label">
+                            Service Type
+                            <span class="required">*</span>
+                        </label>
+                        <select id="serviceType" class="RESser-form-select" required disabled>
+                            <option value="">Select Service</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="RESser-form-group">
+                        <label class="RESser-form-label">
+                            Description
+                            <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="serviceDescription" 
+                            class="RESser-form-textarea" 
+                            placeholder="Please describe your service requirement in detail. Include any specific issues, preferred materials, or special instructions..."
+                            required></textarea>
+                    </div>
+
+                    <!-- Date & Time Selection -->
+                    <div class="RESser-date-time-section">
+                        <h4 class="RESser-section-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Select Preferred Date
+                        </h4>
+                        
+                        <!-- Calendar -->
+                        <div class="RESser-calendar-scroll">
+                            <div class="RESser-calendar-container" id="calendarContainer">
+                                <!-- Calendar dates will be generated here -->
+                            </div>
+                        </div>
+
+                        <!-- Time Slots -->
+                        <div class="RESser-time-slots-section" id="timeSlotsContainer">
+                            <div class="RESser-time-slots-header">
+                                <h4 class="RESser-section-title" style="margin-bottom: 0;">
+                                    <i class="fas fa-clock"></i>
+                                    Select Preferred Time
+                                </h4>
+                                <div class="RESser-time-legend">
+                                    <div class="RESser-legend-item">
+                                        <div class="RESser-legend-dot available"></div>
+                                        Available
+                                    </div>
+                                    <div class="RESser-legend-item">
+                                        <div class="RESser-legend-dot unavailable"></div>
+                                        Unavailable
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="RESser-time-slots-grid" id="timeSlotsGrid">
+                                <!-- Time slots will be generated here -->
+                            </div>
+                        </div>
+
+                        <!-- Selected DateTime Display -->
+                        <div class="RESser-selected-datetime" id="selectedDateTimeDisplay">
+                            <div class="RESser-selected-label">Your Selected Appointment</div>
+                            <div class="RESser-selected-value">
+                                <i class="fas fa-calendar-check"></i>
+                                <span id="selectedDateTime">No date & time selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Phone -->
+                    <div class="RESser-form-group">
+                        <label class="RESser-form-label">
+                            Contact Phone
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="contactPhone" 
+                            class="RESser-form-input" 
+                            placeholder="+91 9876543210"
+                            pattern="[+]?[0-9]{10,15}"
+                            required>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="RESser-modal-actions">
+                        <button type="button" class="RESser-btn-secondary" id="cancelModalBtn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" class="RESser-btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+</div>
+
+
+<!-- View Details Modal -->
+<div class="RESser-modal" id="viewDetailsModal">
+    <div class="RESser-modal-content RESser-modal-large">
+        <div class="RESser-modal-header">
+            <h3 class="RESser-modal-title">Request Details</h3>
+            <button class="RESser-modal-close" id="closeDetailsModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="RESser-modal-body" id="requestDetailsContent">
+            <!-- Details will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/resident_service.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+# society_mgmt/requirements.txt 
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+python-decouple==3.8
+#Pillow==11.0.0
+django-filter==23.3
+
+# For enhanced file handling and media
+django-cleanup==8.0.0
+
+# For better admin interface (optional)
+django-admin-interface==0.26.0
+
+# For API documentation (optional)
+drf-spectacular==0.26.5

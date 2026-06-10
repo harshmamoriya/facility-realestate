@@ -1,0 +1,308 @@
+{% extends 'society_admin/societyadmin_base.html' %}
+{% load static %}
+
+{% block title %}Residents Management - Society Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/societyadmin_resident.css' %}">
+<style>
+    .layout-container {
+        grid-template-columns: 280px 1fr !important;
+        grid-template-areas: 
+            "sidebar header"
+            "sidebar main" !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="SAres-container">
+    <!-- Page Header -->
+    <div class="SAres-page-header">
+        <h1 class="SAres-page-title">Residents Management</h1>
+        <p class="SAres-page-subtitle">Manage and monitor all residents in your society</p>
+    </div>
+
+    <!-- Top Section -->
+    <div class="SAres-top-section">
+        <!-- Left: Create Resident Box -->
+        <div class="SAres-create-box">
+            <div class="SAres-create-content">
+                <div class="SAres-create-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3 class="SAres-create-title">Add New Resident</h3>
+                <p class="SAres-create-description">
+                    Register a new resident to your society. Add their details including 
+                    flat number, tower, contact information and ownership status.
+                </p>
+                <button class="SAres-btn-create" id="createResidentBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Resident
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Quick Stats -->
+        <div class="SAres-stats-box">
+            <div class="SAres-stat-card">
+                <div class="SAres-stat-icon SAres-stat-total">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="SAres-stat-info">
+                    <h4 class="SAres-stat-value" id="totalResidentsCount">0</h4>
+                    <p class="SAres-stat-label">Total Residents</p>
+                </div>
+            </div>
+            <div class="SAres-stat-card">
+                <div class="SAres-stat-icon SAres-stat-tenant">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="SAres-stat-info">
+                    <h4 class="SAres-stat-value" id="totalTenantsCount">0</h4>
+                    <p class="SAres-stat-label">Total Tenants</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Residents Table Section -->
+    <div class="SAres-section">
+        <div class="SAres-section-header">
+            <h2 class="SAres-section-title">
+                <i class="fas fa-list"></i>
+                All Residents
+            </h2>
+            <span class="SAres-badge" id="residentsCountBadge">0</span>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="SAres-table-controls">
+            <div class="SAres-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by name, flat, email..." class="SAres-search-input">
+            </div>
+            <div class="SAres-filters">
+                <select id="ownershipFilter" class="SAres-filter-select">
+                    <option value="">All Types</option>
+                    <option value="true">Owners</option>
+                    <option value="false">Tenants</option>
+                </select>
+                <select id="towerFilter" class="SAres-filter-select">
+                    <option value="">All Towers</option>
+                </select>
+                <select id="sortBy" class="SAres-filter-select">
+                    <option value="created_at_desc">Newest First</option>
+                    <option value="created_at_asc">Oldest First</option>
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="flat_asc">Flat Number</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="SAres-table-wrapper">
+            <table class="SAres-table" id="residentsTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Flat Number</th>
+                        <th>Tower</th>
+                        <th>Floor</th>
+                        <th>Type</th>
+                        <th>Move-in Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="residentsTableBody">
+                    <!-- Table rows will be loaded here -->
+                    <tr>
+                        <td colspan="8" class="SAres-table-empty">
+                            <i class="fas fa-users"></i>
+                            <p>No residents found</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="SAres-pagination" id="pagination">
+            <!-- Pagination will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Resident Modal -->
+<div class="SAres-modal" id="residentModal">
+    <div class="SAres-modal-content">
+        <div class="SAres-modal-header">
+            <h3 class="SAres-modal-title" id="modalTitle">
+                <i class="fas fa-user-plus"></i>
+                Add New Resident
+            </h3>
+            <button class="SAres-modal-close" id="closeModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="SAres-modal-body">
+            <form id="residentForm">
+                <input type="hidden" id="residentId">
+                
+                <!-- Account Information (Only for Create Mode) -->
+                <div class="SAres-form-section" id="accountInfoSection">
+                    <h4 class="SAres-form-section-title">Account Information</h4>
+                    
+                    <div class="SAres-form-row">
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                Username
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="username" class="SAres-form-input">
+                            <small class="SAres-form-hint">Username for login (unique)</small>
+                        </div>
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                Password
+                                <span class="required">*</span>
+                            </label>
+                            <input type="password" id="password" class="SAres-form-input" minlength="8">
+                            <small class="SAres-form-hint">Minimum 8 characters</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="SAres-form-section">
+                    <h4 class="SAres-form-section-title">Personal Information</h4>
+                    
+                    <div class="SAres-form-row">
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                First Name
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="firstName" class="SAres-form-input" required>
+                        </div>
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                Last Name
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="lastName" class="SAres-form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="SAres-form-row">
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                Email
+                                <span class="required">*</span>
+                            </label>
+                            <input type="email" id="email" class="SAres-form-input" required>
+                        </div>
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">Phone Number</label>
+                            <input type="tel" id="phoneNumber" class="SAres-form-input" 
+                                   pattern="[+]?[0-9]{10,15}">
+                            <small class="SAres-form-hint">Optional</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Residence Information -->
+                <div class="SAres-form-section">
+                    <h4 class="SAres-form-section-title">Residence Information</h4>
+                    
+                    <div class="SAres-form-row">
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                Flat Number
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="flatNumber" class="SAres-form-input" required>
+                        </div>
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">Tower</label>
+                            <input type="text" id="tower" class="SAres-form-input">
+                        </div>
+                    </div>
+
+                    <div class="SAres-form-row">
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">Floor</label>
+                            <input type="text" id="floor" class="SAres-form-input">
+                        </div>
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">
+                                Ownership Type
+                                <span class="required">*</span>
+                            </label>
+                            <select id="isOwner" class="SAres-form-select" required>
+                                <option value="true">Owner</option>
+                                <option value="false">Tenant</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="SAres-form-group">
+                        <label class="SAres-form-label">Move-in Date</label>
+                        <input type="date" id="moveInDate" class="SAres-form-input">
+                    </div>
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="SAres-form-section">
+                    <h4 class="SAres-form-section-title">Emergency Contact</h4>
+                    
+                    <div class="SAres-form-row">
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">Emergency Contact Name</label>
+                            <input type="text" id="emergencyContactName" name="emergency_contact_name" class="SAres-form-input">
+                        </div>
+                        <div class="SAres-form-group">
+                            <label class="SAres-form-label">Emergency Contact Phone</label>
+                            <input type="tel" id="emergencyContactPhone" name="emergency_contact_phone" class="SAres-form-input"
+    pattern="[+]?[0-9]{10,15}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="SAres-modal-actions">
+                    <button type="button" class="SAres-btn-secondary" id="cancelModalBtn">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="SAres-btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Resident
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="SAres-modal" id="viewDetailsModal">
+    <div class="SAres-modal-content SAres-modal-large">
+        <div class="SAres-modal-header">
+            <h3 class="SAres-modal-title">Resident Details</h3>
+            <button class="SAres-modal-close" id="closeDetailsModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="SAres-modal-body" id="residentDetailsContent">
+            <!-- Details will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/societyadmin_resident.js' %}"></script>
+{% endblock %}

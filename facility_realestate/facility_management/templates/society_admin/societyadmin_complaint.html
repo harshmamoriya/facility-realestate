@@ -1,0 +1,296 @@
+{% extends 'society_admin/societyadmin_base.html' %}
+{% load static %}
+
+{% block title %}Complaint Management - Society Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/societyadmin_complaint.css' %}">
+<style>
+    .layout-container {
+        grid-template-columns: 280px 1fr !important;
+        grid-template-areas: 
+            "sidebar header"
+            "sidebar main" !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="SAcomp-container">
+    <!-- Page Header -->
+    <div class="SAcomp-page-header">
+        <h1 class="SAcomp-page-title">Complaint Management</h1>
+        <p class="SAcomp-page-subtitle">Manage complaint categories and review resident complaints</p>
+    </div>
+
+    <!-- Top Section -->
+    <div class="SAcomp-top-section">
+        <!-- Left: Create Category Box -->
+        <div class="SAcomp-create-box">
+            <div class="SAcomp-create-content">
+                <div class="SAcomp-create-icon">
+                    <i class="fas fa-folder-plus"></i>
+                </div>
+                <h3 class="SAcomp-create-title">Create Complaint Category</h3>
+                <p class="SAcomp-create-description">
+                    Add new complaint categories to help residents organize and submit their concerns effectively.
+                </p>
+                <button class="SAcomp-btn-create" id="createCategoryBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Category
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Categories List -->
+        <div class="SAcomp-categories-box">
+            <div class="SAcomp-categories-header">
+                <h3 class="SAcomp-categories-title">
+                    <i class="fas fa-tags"></i>
+                    Complaint Categories
+                </h3>
+                <div class="SAcomp-status-toggle">
+                    <button class="SAcomp-status-btn active" data-status="active">
+                        Active
+                    </button>
+                    <button class="SAcomp-status-btn" data-status="inactive">
+                        Inactive
+                    </button>
+                </div>
+            </div>
+            <div class="SAcomp-categories-list" id="categoriesList">
+                <!-- Categories will be loaded here -->
+                <div class="SAcomp-categories-empty">
+                    <i class="fas fa-folder-open"></i>
+                    <p>No categories found</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="SAcomp-stats-section">
+        <div class="SAcomp-stat-card">
+            <div class="SAcomp-stat-icon SAcomp-stat-pending">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="SAcomp-stat-info">
+                <h4 class="SAcomp-stat-value" id="pendingCount">{{ pending }}</h4>
+                <p class="SAcomp-stat-label">Pending Review</p>
+            </div>
+        </div>
+        <div class="SAcomp-stat-card">
+            <div class="SAcomp-stat-icon SAcomp-stat-approved">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="SAcomp-stat-info">
+                <h4 class="SAcomp-stat-value" id="approvedCount">{{ resolved }}</h4>
+                <p class="SAcomp-stat-label">Resolved</p>
+            </div>
+        </div>
+        <div class="SAcomp-stat-card">
+            <div class="SAcomp-stat-icon SAcomp-stat-rejected">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="SAcomp-stat-info">
+                <h4 class="SAcomp-stat-value" id="rejectedCount">{{rejected}}</h4>
+                <p class="SAcomp-stat-label">Rejected</p>
+            </div>
+        </div>
+        <div class="SAcomp-stat-card">
+            <div class="SAcomp-stat-icon SAcomp-stat-total">
+                <i class="fas fa-list-alt"></i>
+            </div>
+            <div class="SAcomp-stat-info">
+                <h4 class="SAcomp-stat-value" id="totalCount">{{total_complaints}}</h4>
+                <p class="SAcomp-stat-label">Total Complaints</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaints Section -->
+    <div class="SAcomp-section">
+        <div class="SAcomp-section-header">
+            <h2 class="SAcomp-section-title">
+                <i class="fas fa-list"></i>
+                All Complaints
+            </h2>
+            <div class="SAcomp-major-filter">
+                <button class="SAcomp-filter-btn active" data-filter="pending">
+                    <i class="fas fa-hourglass-half"></i>
+                    Open
+                </button>
+                <button class="SAcomp-filter-btn" data-filter="completed">
+                    <i class="fas fa-check-double"></i>
+                    Completed
+                </button>
+                 <button class="SAcomp-filter-btn" data-filter="rejected">
+                    <i class="fas fa-check-double"></i>
+                    Rejected
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="SAcomp-table-controls">
+            <div class="SAcomp-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by complaint number, title, resident..." class="SAcomp-search-input">
+            </div>
+            <div class="SAcomp-filters">
+                <select id="categoryFilter" class="SAcomp-filter-select">
+                    <option value="">All Categories</option>
+                </select>
+                <select id="priorityFilter" class="SAcomp-filter-select">
+                    <option value="">All Priorities</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+                <select id="sortBy" class="SAcomp-filter-select">
+                    <option value="created_at_desc">Newest First</option>
+                    <option value="created_at_asc">Oldest First</option>
+                    <option value="priority_desc">Priority: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="SAcomp-table-wrapper">
+            <table class="SAcomp-table" id="complaintsTable">
+                <thead>
+                    <tr>
+                        <th>Complaint #</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Resident</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="complaintsTableBody">
+                    <tr>
+                        <td colspan="8" class="SAcomp-table-empty">
+                            <i class="fas fa-inbox"></i>
+                            <p>No complaints found</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="SAcomp-pagination" id="pagination"></div>
+    </div>
+</div>
+
+<!-- Create/Edit Category Modal -->
+<div class="SAcomp-modal" id="categoryModal">
+    <div class="SAcomp-modal-content SAcomp-modal-small">
+        <div class="SAcomp-modal-header">
+            <h3 class="SAcomp-modal-title" id="categoryModalTitle">
+                <i class="fas fa-folder-plus"></i>
+                Add Category
+            </h3>
+            <button class="SAcomp-modal-close" id="closeCategoryModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="SAcomp-modal-body">
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+                
+                <div class="SAcomp-form-group">
+                    <label class="SAcomp-form-label">
+                        Category Name
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="categoryName" class="SAcomp-form-input" required>
+                </div>
+
+                <div class="SAcomp-form-group">
+                    <label class="SAcomp-form-label">Status</label>
+                    <select id="categoryStatus" class="SAcomp-form-select">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="SAcomp-modal-actions">
+                    <button type="button" class="SAcomp-btn-secondary" id="cancelCategoryBtn">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="SAcomp-btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Category
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- View Complaint Details Modal -->
+<div class="SAcomp-modal" id="viewComplaintModal">
+    <div class="SAcomp-modal-content SAcomp-modal-large">
+        <div class="SAcomp-modal-header">
+            <h3 class="SAcomp-modal-title">Complaint Details</h3>
+            <button class="SAcomp-modal-close" id="closeComplaintModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="SAcomp-modal-body" id="complaintDetailsContent">
+            <!-- Details will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+<!-- Approve/Reject Modal -->
+<div class="SAcomp-modal" id="reviewModal">
+    <div class="SAcomp-modal-content SAcomp-modal-small">
+        <div class="SAcomp-modal-header">
+            <h3 class="SAcomp-modal-title" id="reviewModalTitle">
+                <i class="fas fa-clipboard-check"></i>
+                Review Complaint
+            </h3>
+            <button class="SAcomp-modal-close" id="closeReviewModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="SAcomp-modal-body">
+            <form id="reviewForm">
+                <input type="hidden" id="reviewComplaintId">
+                <input type="hidden" id="reviewAction">
+                
+                <div class="SAcomp-form-group">
+                    <label class="SAcomp-form-label">
+                        Review Notes
+                        <span class="required">*</span>
+                    </label>
+                    <textarea id="reviewNotes" class="SAcomp-form-textarea" rows="4" required placeholder="Add your comments about this complaint..."></textarea>
+                </div>
+
+                <div class="SAcomp-modal-actions">
+                    <button type="button" class="SAcomp-btn-secondary" id="cancelReviewBtn">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="SAcomp-btn-primary" id="submitReviewBtn">
+                        <i class="fas fa-check"></i>
+                        Submit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/societyadmin_complaint.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,568 @@
+:root {
+    /* Primary Colors - Professional Blue */
+    --primary: #1591DC;           /* Sky Blue */
+    --primary-dark: #2E3D8B;      /* Deep Navy Blue */
+    --primary-light: #5BA8E5;     /* Medium Blue */
+    --primary-lighter: #C8DFF5;   /* Pale Blue (backgrounds) */
+
+    /* Secondary Colors */
+    --secondary: #2E3D8B;         /* Deep Navy Blue */
+    --secondary-light: #3A52B0;   /* Medium Navy */
+
+    /* Supporting Colors */
+    --accent-blue: #1591DC;
+    --accent-blue-light: #C8DFF5;
+    --accent-teal: #1AACCF;
+    --accent-teal-light: #E0F5FA;
+    --accent-yellow: #C9A961;
+    --accent-yellow-light: #F5F0E6;
+
+    /* Status Colors */
+    --success: #2E9E6B;
+    --success-light: #D6F2E6;
+    --danger: #C0444A;
+    --danger-light: #FAE5E6;
+    --warning: #C9A961;
+    --warning-light: #F5F0E6;
+    --info: #1591DC;
+    --info-light: #C8DFF5;
+
+    /* Neutral Colors */
+    --white: #FFFFFF;
+    --light: #FAFBFD;
+    --gray-100: #F2F6FB;
+    --gray-200: #E4EDF7;
+    --gray-300: #CDDCEE;
+    --gray-400: #A8BDD6;
+    --gray-500: #7E9BB8;
+    --gray-600: #5C7A99;
+    --gray-700: #3D5875;
+    --gray-800: #243A52;
+    --gray-900: #131F30;
+    --dark: #243A52;
+    --black: #000000;
+
+    /* Text Colors */
+    --text-primary: #131F30;
+    --text-secondary: #1591DC;
+    --text-muted: #7E9BB8;
+    --text-white: #FFFFFF;
+
+    /* Background Colors */
+    --bg-body: #F4F8FD;
+    --bg-white: #FFFFFF;
+    --bg-light: #E4EDF7;
+    --bg-dark: #243A52;
+
+    /* Border Colors */
+    --border-color: #CDDCEE;
+    --border-light: #E4EDF7;
+    --border-dark: #5BA8E5;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(21, 145, 220, 0.06);
+    --shadow: 0 1px 3px 0 rgba(21, 145, 220, 0.10), 0 1px 2px 0 rgba(21, 145, 220, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(21, 145, 220, 0.10), 0 2px 4px -1px rgba(21, 145, 220, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(21, 145, 220, 0.10), 0 4px 6px -2px rgba(21, 145, 220, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(21, 145, 220, 0.10), 0 10px 10px -5px rgba(21, 145, 220, 0.04);
+
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition: 200ms ease-in-out;
+    --transition-slow: 300ms ease-in-out;
+}
+
+/* ============================================================
+   HARD OVERRIDES — force blue theme over any hardcoded values
+   ============================================================ */
+
+/* ── PAGE BODY ── */
+body {
+    background-color: #F4F8FD !important;
+    color: #131F30 !important;
+}
+
+/* ── SIDEBAR ── */
+.sidebar,
+.side-nav,
+.sidenav,
+aside,
+nav.left,
+[class*="sidebar"],
+[class*="side-nav"] {
+    background-color: #2E3D8B !important;
+    border-right: 1px solid #243A52 !important;
+}
+
+/* Sidebar text & icons */
+.sidebar *,
+[class*="sidebar"] * {
+    color: #C8DFF5 !important;
+}
+
+/* Sidebar section labels (MAIN, RESIDENTS, SERVICES…) */
+.sidebar .nav-section-title,
+.sidebar .menu-label,
+.sidebar [class*="section-title"],
+.sidebar [class*="menu-label"] {
+    color: #7E9BB8 !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.08em !important;
+}
+
+/* Sidebar nav links — default */
+.sidebar .nav-item a,
+.sidebar .nav-link,
+.sidebar li a,
+[class*="sidebar"] .nav-link,
+[class*="sidebar"] li a {
+    color: #C8DFF5 !important;
+    background-color: transparent !important;
+    border-radius: 6px !important;
+}
+
+/* Sidebar nav links — hover */
+.sidebar .nav-item a:hover,
+.sidebar .nav-link:hover,
+.sidebar li a:hover,
+[class*="sidebar"] .nav-link:hover {
+    background-color: rgba(21, 145, 220, 0.15) !important;
+    color: #FFFFFF !important;
+}
+
+/* Sidebar nav links — ACTIVE */
+.sidebar .nav-item.active > a,
+.sidebar .nav-item.active,
+.sidebar .nav-link.active,
+.sidebar li.active > a,
+.sidebar .active,
+[class*="sidebar"] .active,
+[class*="sidebar"] .nav-link.active {
+    background-color: #1591DC !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+}
+
+/* Sidebar user card */
+.sidebar .user-card,
+.sidebar [class*="user-info"],
+.sidebar [class*="user-profile"] {
+    background-color: rgba(21, 145, 220, 0.18) !important;
+    border-radius: 8px !important;
+}
+
+/* Sidebar badge / notification count */
+.sidebar .badge,
+[class*="sidebar"] .badge {
+    background-color: #1591DC !important;
+    color: #FFFFFF !important;
+}
+
+/* ── NAVBAR / TOP BAR ── */
+.navbar,
+.topbar,
+header,
+.top-nav,
+[class*="navbar"],
+[class*="topbar"] {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #CDDCEE !important;
+    box-shadow: 0 1px 4px rgba(21, 145, 220, 0.08) !important;
+}
+
+.navbar *,
+.topbar *,
+header * {
+    color: #131F30 !important;
+}
+
+/* ── BUTTONS ── */
+.btn-primary,
+[class*="btn-primary"] {
+    background-color: #1591DC !important;
+    border-color: #1591DC !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover,
+[class*="btn-primary"]:hover {
+    background-color: #2E3D8B !important;
+    border-color: #2E3D8B !important;
+}
+
+.btn-secondary,
+[class*="btn-secondary"] {
+    background-color: #2E3D8B !important;
+    border-color: #2E3D8B !important;
+    color: #FFFFFF !important;
+}
+
+.btn-success,
+[class*="btn-success"] {
+    background-color: #2E9E6B !important;
+    border-color: #2E9E6B !important;
+    color: #FFFFFF !important;
+}
+
+.btn-danger,
+[class*="btn-danger"] {
+    background-color: #C0444A !important;
+    border-color: #C0444A !important;
+    color: #FFFFFF !important;
+}
+
+.btn-warning,
+[class*="btn-warning"] {
+    background-color: #C9A961 !important;
+    border-color: #C9A961 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-outline-primary {
+    background-color: transparent !important;
+    border-color: #1591DC !important;
+    color: #1591DC !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: #1591DC !important;
+    color: #FFFFFF !important;
+}
+
+/* ── LINKS ── */
+a {
+    color: #1591DC !important;
+}
+
+a:hover {
+    color: #2E3D8B !important;
+}
+
+/* ── CARDS ── */
+.card,
+[class*="card"] {
+    background-color: #FFFFFF !important;
+    border-color: #CDDCEE !important;
+    box-shadow: 0 1px 3px rgba(21, 145, 220, 0.08) !important;
+}
+
+.card-header,
+[class*="card-header"] {
+    background-color: #F2F6FB !important;
+    border-bottom-color: #CDDCEE !important;
+    color: #2E3D8B !important;
+}
+
+/* Service request stat cards — left border accents */
+.card[style*="border-left"],
+[class*="stat-card"],
+[class*="request-card"] {
+    border-left-color: #1591DC !important;
+}
+
+/* ── WELCOME / HERO BANNER ── */
+[class*="welcome"],
+[class*="hero"],
+[class*="banner"] {
+    background: linear-gradient(135deg, #E4EDF7 0%, #C8DFF5 100%) !important;
+    border-color: #CDDCEE !important;
+}
+
+/* ── BADGES ── */
+.badge-primary,
+[class*="badge-primary"] {
+    background-color: #C8DFF5 !important;
+    color: #2E3D8B !important;
+}
+
+.badge-success,
+[class*="badge-success"] {
+    background-color: #D6F2E6 !important;
+    color: #1A5C3E !important;
+}
+
+.badge-danger,
+[class*="badge-danger"] {
+    background-color: #FAE5E6 !important;
+    color: #7A1F24 !important;
+}
+
+.badge-warning,
+[class*="badge-warning"] {
+    background-color: #F5F0E6 !important;
+    color: #7A5F1A !important;
+}
+
+/* ── FORM CONTROLS ── */
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #1591DC !important;
+    box-shadow: 0 0 0 3px rgba(21, 145, 220, 0.18) !important;
+    outline: none !important;
+}
+
+/* ── TABLES ── */
+.table thead,
+table thead,
+[class*="table"] thead {
+    background-color: #2E3D8B !important;
+    color: #FFFFFF !important;
+}
+
+.table thead th,
+table thead th {
+    color: #FFFFFF !important;
+    border-color: #3A52B0 !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd),
+[class*="table-striped"] tbody tr:nth-of-type(odd) {
+    background-color: #F2F6FB !important;
+}
+
+/* ── ALERTS ── */
+.alert-info,
+[class*="alert-info"] {
+    background-color: #C8DFF5 !important;
+    border-left-color: #1591DC !important;
+    color: #0D4F80 !important;
+}
+
+.alert-success,
+[class*="alert-success"] {
+    background-color: #D6F2E6 !important;
+    border-left-color: #2E9E6B !important;
+    color: #1A5C3E !important;
+}
+
+.alert-danger,
+[class*="alert-danger"] {
+    background-color: #FAE5E6 !important;
+    border-left-color: #C0444A !important;
+    color: #7A1F24 !important;
+}
+
+.alert-warning,
+[class*="alert-warning"] {
+    background-color: #F5F0E6 !important;
+    border-left-color: #C9A961 !important;
+    color: #7A5F1A !important;
+}
+
+/* ── SPINNER / LOADER ── */
+.spinner-border,
+[class*="spinner"] {
+    color: #1591DC !important;
+    border-top-color: #1591DC !important;
+}
+
+/* ── PAGINATION ── */
+.page-item.active .page-link,
+[class*="pagination"] .active a {
+    background-color: #1591DC !important;
+    border-color: #1591DC !important;
+    color: #FFFFFF !important;
+}
+
+.page-link,
+[class*="pagination"] a {
+    color: #1591DC !important;
+}
+
+.page-link:hover {
+    background-color: #E4EDF7 !important;
+    color: #2E3D8B !important;
+}
+
+/* ── PROGRESS BARS ── */
+.progress-bar,
+[class*="progress-bar"] {
+    background-color: #1591DC !important;
+}
+
+/* ── TABS ── */
+.nav-tabs .nav-link.active,
+[class*="tab"].active {
+    color: #1591DC !important;
+    border-bottom-color: #1591DC !important;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #2E3D8B !important;
+}
+
+/* ── MODAL ── */
+.modal-header,
+[class*="modal-header"] {
+    background-color: #2E3D8B !important;
+    color: #FFFFFF !important;
+}
+
+.modal-header *,
+[class*="modal-header"] * {
+    color: #FFFFFF !important;
+}
+
+/* ============================================================
+   GREEN KILLER — remove every green/teal background
+   ============================================================ */
+
+/* Target the main content wrapper green background */
+.main-content,
+.content-wrapper,
+.content-area,
+.dashboard-content,
+.dashboard-wrapper,
+.page-content,
+.page-wrapper,
+.main-wrapper,
+.inner-wrapper,
+.container-fluid,
+.container-main,
+.app-content,
+.app-main,
+.layout-content,
+[class*="main-content"],
+[class*="content-wrapper"],
+[class*="page-content"],
+[class*="dashboard-content"],
+[class*="app-content"] {
+    background-color: #F4F8FD !important;
+}
+
+/* Target the green welcome/hero section */
+[class*="welcome-section"],
+[class*="welcome-banner"],
+[class*="hero-section"],
+[class*="dashboard-header"],
+[class*="greeting"] {
+    background: linear-gradient(135deg, #E4EDF7 0%, #C8DFF5 100%) !important;
+    border-color: #CDDCEE !important;
+}
+
+/* Nuke any inline or class-based green backgrounds */
+[style*="background-color: #e8f5e9"],
+[style*="background-color: #f1f8e9"],
+[style*="background-color: #e0f2f1"],
+[style*="background-color: #c8e6c9"],
+[style*="background-color: #a5d6a7"],
+[style*="background-color: rgb(232, 245, 233)"],
+[style*="background-color: rgb(241, 248, 233)"],
+[style*="background-color: rgb(200, 230, 201)"],
+[style*="background: #e8f5e9"],
+[style*="background: #f1f8e9"],
+[style*="background: #e0f2f1"] {
+    background-color: #F4F8FD !important;
+    background: #F4F8FD !important;
+}
+
+/* Kill any green from --success-light leaking into backgrounds */
+[style*="background-color: var(--success-light)"],
+[style*="background: var(--success-light)"] {
+    background-color: #C8DFF5 !important;
+    background: #C8DFF5 !important;
+}
+
+/* Kill the service request section green background */
+[class*="service-request"],
+[class*="request-section"],
+[class*="stats-section"],
+[class*="stat-row"],
+[class*="overview-section"] {
+    background-color: transparent !important;
+}
+
+/* Kill green from any section wrappers */
+section,
+.section,
+[class*="section-bg"],
+[class*="section-green"],
+[class*="bg-success"],
+[class*="bg-light-green"] {
+    background-color: transparent !important;
+}
+
+/* Bootstrap bg-success override */
+.bg-success {
+    background-color: #2E9E6B !important;
+}
+
+/* Specific: the light green area behind service request cards */
+.row,
+.col,
+[class*="row"],
+[class*="col"] {
+    background-color: transparent !important;
+}
+
+/* Logout button — keep red */
+.btn-logout,
+[class*="logout"] .btn,
+button[class*="logout"] {
+    background-color: #C0444A !important;
+    border-color: #C0444A !important;
+    color: #FFFFFF !important;
+}
+
+/* RSVP / Join event buttons */
+.btn-rsvp,
+[class*="rsvp"],
+[class*="join-btn"] {
+    background-color: #1591DC !important;
+    border-color: #1591DC !important;
+    color: #FFFFFF !important;
+}
+
+/* Event date badge (NOV 12 purple box) */
+[class*="event-date"],
+[class*="date-badge"],
+[class*="event-badge"] {
+    background-color: #2E3D8B !important;
+    color: #FFFFFF !important;
+}
+
+/* Notification bell badge */
+.notification-badge,
+[class*="notif-badge"],
+.badge-notify {
+    background-color: #C0444A !important;
+    color: #FFFFFF !important;
+}
